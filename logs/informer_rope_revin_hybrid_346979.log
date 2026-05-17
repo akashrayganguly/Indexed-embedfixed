@@ -1,0 +1,1813 @@
+==========================================================================
+    INFORMER ROPE-RevIN FSDP TRAINING WITH HYBRID_SHARD
+    Automatically scales with number of nodes
+==========================================================================
+Job ID: 346979
+Start time: Sat May 16 19:02:03 IST 2026
+==========================================================================
+
+Cluster Configuration (Auto-Detected):
+  - Nodes: 2
+  - GPUs per node: 2
+  - Total GPUs (world_size): 4
+  - CPUs per task: 8
+  - Memory per node: 65536
+
+HYBRID_SHARD Configuration:
+  - Sharding: Within each node (2 GPUs, fast NVLink)
+  - Replication: Across 2 nodes (gradient sync only)
+  - Expected benefit: ~2x less inter-node param communication
+==========================================================================
+
+Allocated nodes:
+     1	cn81
+     2	cn82
+==========================================================================
+
+Environment Variables:
+  - MASTER_ADDR: cn81
+  - MASTER_PORT: 29504
+  - WORLD_SIZE: 4
+  - OMP_NUM_THREADS: 4
+  - NCCL_P2P_LEVEL: NVL
+==========================================================================
+Working directory: /home/akashg/time-series/python-files/Informer-indexed-v2
+Setting up Python environment...
+Activating informerworking environment...
+Python Configuration:
+  - Conda environment: informerworking
+  - Python: /home/akashg/miniconda3/envs/informerworking/bin/python
+  - Python version: Python 3.10.16
+  - PyTorch version: 2.6.0+cu124
+  - CUDA available: True
+  - CUDA version: 12.4
+  - cuDNN version: 90100
+  - GPUs visible: 2
+  - BF16 supported: True
+  - torchrun: /home/akashg/miniconda3/envs/informerworking/bin/torchrun
+==========================================================================
+GPU Hardware Information on cn81:
+index, name, driver_version, memory.total [MiB], memory.free [MiB], compute_cap
+0, NVIDIA A100 80GB PCIe, 580.95.05, 81920 MiB, 81153 MiB, 8.0
+1, NVIDIA A100 80GB PCIe, 580.95.05, 81920 MiB, 81153 MiB, 8.0
+==========================================================================
+GPU Topology on cn81:
+	[4mGPU0	GPU1	NIC0	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NODE	NODE		0		N/A
+GPU1	NODE	 X 	NODE	36-43	1		N/A
+NIC0	NODE	NODE	 X 				
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+
+==========================================================================
+Testing inter-node connectivity...
+Node cn81 reachable (Node rank: 0)
+Node cn82 reachable (Node rank: 1)
+==========================================================================
+
+Verifying required files...
+  OK: main_informer_vanillarope_revin_hybridfsdp.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/exp/exp_informer.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/exp/exp_basic.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/data/data_loader.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/models/model.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/models/attn.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/models/encoder.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/models/decoder.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/models/embed.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/utils/tools.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/utils/RevIN.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/utils/masking.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/utils/metrics.py
+  OK: VanillaInformerROPE-Revin-hybridfsdp/utils/timefeatures.py
+==========================================================================
+Launching FSDP Training with torchrun...
+Configuration Summary:
+  - Nodes: 2
+  - GPUs per node: 2
+  - Total GPUs: 4
+  - Launcher: torchrun --nproc_per_node=2
+  - Master: cn81:29504
+  - Training script: main_informer_vanillarope_revin_hybridfsdp.py
+  - FSDP Strategy: HYBRID_SHARD
+  - Model: Informer + ROPE + RevIN
+==========================================================================
+Training start: Sat May 16 19:02:46 IST 2026
+==========================================================================
+[Node cn81, rank 0] Starting torchrun with 2 GPUs
+[Node cn82, rank 1] Starting torchrun with 2 GPUs
+
+============================================================
+DISTRIBUTED: 2 nodes x 2 GPUs = 4 total
+============================================================
+
+
+============================================================
+CONFIGURATION
+============================================================
+Distributed: 2 nodes x 2 GPUs
+Batch: 2 x 1 accum x 4 = 8
+Strategy: HYBRID_SHARD
+Data loading: 6 workers, prefetch=4, CUDA prefetch=True
+Sequences: enc=672, dec=336+1344=1680, pred=1344
+max_len: 2520  (1.5 x max_seq=1680)
+c_out: 1  enc_in: 9
+RevIN: True
+Channel Period: 7  Channel Mix Size: 7
+Optimizer: AdamW (lr=4e-05, weight_decay=0.03)
+LR Schedule: plateau  (factor=0.2, patience=3, min_lr=1.00e-06)
+Dropout: 0.08  Patience: 5  Epochs: 15
+============================================================
+
+
+>>> Starting: informer_custom_hybrid_optimized_0
+FSDP Mode - Using device: cuda:0
+Model Parameters: 13,924,006 total, 13,924,006 trainable
+
+Wrapping model with FSDP...
+
+============================================================
+HYBRID SHARDING SETUP
+  World: 4, Nodes: 2, GPUs/node: 2
+============================================================
+  DeviceMesh created: (2, 2)
+  Sharding Strategy: HYBRID_SHARD
+  Mixed Precision: BF16
+
+============================================================
+EXPERIMENT CONFIGURATION
+============================================================
+  Model: informer
+  Data: custom
+  Seq/Label/Pred: 672/336/1344
+  d_model: 512, n_heads: 8
+  E-layers: 2, D-layers: 1
+
+  FSDP: True
+  Sharding Strategy: HYBRID_SHARD
+  World Size: 4
+  AMP: BF16
+  Grad Accumulation: 1
+  Data Prefetcher: True
+  Channel Mix Size: 7
+  Channel Period: 7
+  Use RevIN: True
+  Device: cuda:0
+============================================================
+
+train dataset: 82872 samples
+val dataset: 10785 samples
+test dataset: 22910 samples
+NCCL version 2.21.5+cuda12.4
+  AdamW param groups: 6,951,760 decay, 10,240 no-decay
+NCCL version 2.21.5+cuda12.4
+NCCL version 2.21.5+cuda12.4
+  Epoch 1 | Iter 100/10359 | Loss: 1.179688 | LR: 4.00e-05 | Speed: 0.15s/iter | ETA: 1518s
+  Epoch 1 | Iter 200/10359 | Loss: 1.078125 | LR: 4.00e-05 | Speed: 0.11s/iter | ETA: 1114s
+  Epoch 1 | Iter 300/10359 | Loss: 0.960938 | LR: 4.00e-05 | Speed: 0.10s/iter | ETA: 974s
+  Epoch 1 | Iter 400/10359 | Loss: 0.757812 | LR: 4.00e-05 | Speed: 0.09s/iter | ETA: 900s
+  Epoch 1 | Iter 500/10359 | Loss: 0.933594 | LR: 4.00e-05 | Speed: 0.09s/iter | ETA: 853s
+  Epoch 1 | Iter 600/10359 | Loss: 1.101562 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 819s
+  Epoch 1 | Iter 700/10359 | Loss: 0.835938 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 793s
+  Epoch 1 | Iter 800/10359 | Loss: 0.984375 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 771s
+  Epoch 1 | Iter 900/10359 | Loss: 1.046875 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 753s
+  Epoch 1 | Iter 1000/10359 | Loss: 0.785156 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 737s
+  Epoch 1 | Iter 1100/10359 | Loss: 0.902344 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 723s
+  Epoch 1 | Iter 1200/10359 | Loss: 1.234375 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 709s
+  Epoch 1 | Iter 1300/10359 | Loss: 0.851562 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 697s
+  Epoch 1 | Iter 1400/10359 | Loss: 0.566406 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 686s
+  Epoch 1 | Iter 1500/10359 | Loss: 0.949219 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 675s
+  Epoch 1 | Iter 1600/10359 | Loss: 1.039062 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 664s
+  Epoch 1 | Iter 1700/10359 | Loss: 1.023438 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 654s
+  Epoch 1 | Iter 1800/10359 | Loss: 0.777344 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 644s
+  Epoch 1 | Iter 1900/10359 | Loss: 0.878906 | LR: 4.00e-05 | Speed: 0.08s/iter | ETA: 635s
+  Epoch 1 | Iter 2000/10359 | Loss: 0.902344 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 626s
+  Epoch 1 | Iter 2100/10359 | Loss: 0.785156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 617s
+  Epoch 1 | Iter 2200/10359 | Loss: 0.722656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 608s
+  Epoch 1 | Iter 2300/10359 | Loss: 0.792969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 599s
+  Epoch 1 | Iter 2400/10359 | Loss: 0.683594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 591s
+  Epoch 1 | Iter 2500/10359 | Loss: 0.976562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 582s
+  Epoch 1 | Iter 2600/10359 | Loss: 0.675781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 574s
+  Epoch 1 | Iter 2700/10359 | Loss: 1.062500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 566s
+  Epoch 1 | Iter 2800/10359 | Loss: 0.503906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 557s
+  Epoch 1 | Iter 2900/10359 | Loss: 0.621094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 549s
+  Epoch 1 | Iter 3000/10359 | Loss: 1.132812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 541s
+  Epoch 1 | Iter 3100/10359 | Loss: 0.976562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 533s
+  Epoch 1 | Iter 3200/10359 | Loss: 0.691406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 525s
+  Epoch 1 | Iter 3300/10359 | Loss: 0.796875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 517s
+  Epoch 1 | Iter 3400/10359 | Loss: 0.816406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 510s
+  Epoch 1 | Iter 3500/10359 | Loss: 0.902344 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 502s
+  Epoch 1 | Iter 3600/10359 | Loss: 0.546875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 494s
+  Epoch 1 | Iter 3700/10359 | Loss: 0.808594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 486s
+  Epoch 1 | Iter 3800/10359 | Loss: 1.304688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 479s
+  Epoch 1 | Iter 3900/10359 | Loss: 1.328125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 471s
+  Epoch 1 | Iter 4000/10359 | Loss: 0.769531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 464s
+  Epoch 1 | Iter 4100/10359 | Loss: 0.679688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 456s
+  Epoch 1 | Iter 4200/10359 | Loss: 0.671875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 448s
+  Epoch 1 | Iter 4300/10359 | Loss: 0.953125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 441s
+  Epoch 1 | Iter 4400/10359 | Loss: 0.769531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 433s
+  Epoch 1 | Iter 4500/10359 | Loss: 0.816406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 426s
+  Epoch 1 | Iter 4600/10359 | Loss: 0.972656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 418s
+  Epoch 1 | Iter 4700/10359 | Loss: 0.671875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 411s
+  Epoch 1 | Iter 4800/10359 | Loss: 0.742188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 404s
+  Epoch 1 | Iter 4900/10359 | Loss: 0.656250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 396s
+  Epoch 1 | Iter 5000/10359 | Loss: 1.132812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 389s
+  Epoch 1 | Iter 5100/10359 | Loss: 0.640625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 381s
+  Epoch 1 | Iter 5200/10359 | Loss: 0.964844 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 374s
+  Epoch 1 | Iter 5300/10359 | Loss: 1.078125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 367s
+  Epoch 1 | Iter 5400/10359 | Loss: 1.054688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 359s
+  Epoch 1 | Iter 5500/10359 | Loss: 1.421875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 352s
+  Epoch 1 | Iter 5600/10359 | Loss: 0.511719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 344s
+  Epoch 1 | Iter 5700/10359 | Loss: 1.039062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 337s
+  Epoch 1 | Iter 5800/10359 | Loss: 0.753906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 330s
+  Epoch 1 | Iter 5900/10359 | Loss: 0.917969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 322s
+  Epoch 1 | Iter 6000/10359 | Loss: 0.519531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 315s
+  Epoch 1 | Iter 6100/10359 | Loss: 0.496094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 308s
+  Epoch 1 | Iter 6200/10359 | Loss: 0.996094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 300s
+  Epoch 1 | Iter 6300/10359 | Loss: 0.832031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 293s
+  Epoch 1 | Iter 6400/10359 | Loss: 0.511719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 286s
+  Epoch 1 | Iter 6500/10359 | Loss: 1.156250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 279s
+  Epoch 1 | Iter 6600/10359 | Loss: 0.781250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 271s
+  Epoch 1 | Iter 6700/10359 | Loss: 1.117188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 264s
+  Epoch 1 | Iter 6800/10359 | Loss: 0.714844 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 257s
+  Epoch 1 | Iter 6900/10359 | Loss: 0.609375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 249s
+  Epoch 1 | Iter 7000/10359 | Loss: 0.589844 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 242s
+  Epoch 1 | Iter 7100/10359 | Loss: 1.015625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 235s
+  Epoch 1 | Iter 7200/10359 | Loss: 0.628906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 228s
+  Epoch 1 | Iter 7300/10359 | Loss: 0.832031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 220s
+  Epoch 1 | Iter 7400/10359 | Loss: 0.746094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 213s
+  Epoch 1 | Iter 7500/10359 | Loss: 0.800781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 206s
+  Epoch 1 | Iter 7600/10359 | Loss: 0.574219 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 199s
+  Epoch 1 | Iter 7700/10359 | Loss: 0.679688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 191s
+  Epoch 1 | Iter 7800/10359 | Loss: 0.535156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 184s
+  Epoch 1 | Iter 7900/10359 | Loss: 1.382812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 177s
+  Epoch 1 | Iter 8000/10359 | Loss: 0.765625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 170s
+  Epoch 1 | Iter 8100/10359 | Loss: 1.031250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 163s
+  Epoch 1 | Iter 8200/10359 | Loss: 0.886719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 155s
+  Epoch 1 | Iter 8300/10359 | Loss: 0.867188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 148s
+  Epoch 1 | Iter 8400/10359 | Loss: 1.210938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 141s
+  Epoch 1 | Iter 8500/10359 | Loss: 1.203125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 134s
+  Epoch 1 | Iter 8600/10359 | Loss: 1.351562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 126s
+  Epoch 1 | Iter 8700/10359 | Loss: 0.578125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 119s
+  Epoch 1 | Iter 8800/10359 | Loss: 0.785156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 112s
+  Epoch 1 | Iter 8900/10359 | Loss: 1.031250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 105s
+  Epoch 1 | Iter 9000/10359 | Loss: 0.507812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 98s
+  Epoch 1 | Iter 9100/10359 | Loss: 1.007812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 90s
+  Epoch 1 | Iter 9200/10359 | Loss: 1.023438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 83s
+  Epoch 1 | Iter 9300/10359 | Loss: 0.574219 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 76s
+  Epoch 1 | Iter 9400/10359 | Loss: 1.132812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 69s
+  Epoch 1 | Iter 9500/10359 | Loss: 0.660156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 62s
+  Epoch 1 | Iter 9600/10359 | Loss: 1.460938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 1 | Iter 9700/10359 | Loss: 0.835938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 1 | Iter 9800/10359 | Loss: 0.781250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 1 | Iter 9900/10359 | Loss: 0.601562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 1 | Iter 10000/10359 | Loss: 1.039062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 26s
+  Epoch 1 | Iter 10100/10359 | Loss: 0.972656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 19s
+  Epoch 1 | Iter 10200/10359 | Loss: 0.750000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 1 | Iter 10300/10359 | Loss: 1.156250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 1 Complete | Time: 743s
+    Train Loss (1st elem): 0.8504926
+    Train Loss (full vec): 0.8504926
+    Vali Loss:  1.0280197
+    Test Loss:  0.9515699
+    Timing: Data:0% Fwd:36% Bwd:59% Opt:5%
+
+  Test loss improved --> 0.9515699 (epoch 1). Saving test-best model...
+Validation loss decreased (inf --> 1.028020).  Saving model ...
+    Current LR: 4.00e-05
+  Epoch 2 | Iter 100/10359 | Loss: 0.632812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 733s
+  Epoch 2 | Iter 200/10359 | Loss: 0.722656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 725s
+  Epoch 2 | Iter 300/10359 | Loss: 0.695312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 725s
+  Epoch 2 | Iter 400/10359 | Loss: 1.179688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 717s
+  Epoch 2 | Iter 500/10359 | Loss: 1.007812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 708s
+  Epoch 2 | Iter 600/10359 | Loss: 0.710938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 699s
+  Epoch 2 | Iter 700/10359 | Loss: 0.832031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 691s
+  Epoch 2 | Iter 800/10359 | Loss: 0.679688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 683s
+  Epoch 2 | Iter 900/10359 | Loss: 0.466797 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 675s
+  Epoch 2 | Iter 1000/10359 | Loss: 0.718750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 668s
+  Epoch 2 | Iter 1100/10359 | Loss: 0.773438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 660s
+  Epoch 2 | Iter 1200/10359 | Loss: 0.757812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 653s
+  Epoch 2 | Iter 1300/10359 | Loss: 1.070312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 645s
+  Epoch 2 | Iter 1400/10359 | Loss: 0.761719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 638s
+  Epoch 2 | Iter 1500/10359 | Loss: 0.621094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 631s
+  Epoch 2 | Iter 1600/10359 | Loss: 1.265625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 624s
+  Epoch 2 | Iter 1700/10359 | Loss: 0.820312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 617s
+  Epoch 2 | Iter 1800/10359 | Loss: 0.718750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 609s
+  Epoch 2 | Iter 1900/10359 | Loss: 0.792969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 602s
+  Epoch 2 | Iter 2000/10359 | Loss: 1.421875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 595s
+  Epoch 2 | Iter 2100/10359 | Loss: 0.562500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 588s
+  Epoch 2 | Iter 2200/10359 | Loss: 0.808594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 581s
+  Epoch 2 | Iter 2300/10359 | Loss: 0.835938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 574s
+  Epoch 2 | Iter 2400/10359 | Loss: 0.412109 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 566s
+  Epoch 2 | Iter 2500/10359 | Loss: 0.605469 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 559s
+  Epoch 2 | Iter 2600/10359 | Loss: 0.773438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 552s
+  Epoch 2 | Iter 2700/10359 | Loss: 0.707031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 545s
+  Epoch 2 | Iter 2800/10359 | Loss: 0.800781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 538s
+  Epoch 2 | Iter 2900/10359 | Loss: 0.558594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 530s
+  Epoch 2 | Iter 3000/10359 | Loss: 0.458984 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 523s
+  Epoch 2 | Iter 3100/10359 | Loss: 0.593750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 516s
+  Epoch 2 | Iter 3200/10359 | Loss: 0.519531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 509s
+  Epoch 2 | Iter 3300/10359 | Loss: 0.593750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 502s
+  Epoch 2 | Iter 3400/10359 | Loss: 0.625000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 495s
+  Epoch 2 | Iter 3500/10359 | Loss: 0.832031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 488s
+  Epoch 2 | Iter 3600/10359 | Loss: 0.523438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 480s
+  Epoch 2 | Iter 3700/10359 | Loss: 1.054688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 473s
+  Epoch 2 | Iter 3800/10359 | Loss: 0.617188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 466s
+  Epoch 2 | Iter 3900/10359 | Loss: 0.746094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 459s
+  Epoch 2 | Iter 4000/10359 | Loss: 0.664062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 452s
+  Epoch 2 | Iter 4100/10359 | Loss: 0.625000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 445s
+  Epoch 2 | Iter 4200/10359 | Loss: 0.933594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 438s
+  Epoch 2 | Iter 4300/10359 | Loss: 0.699219 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 431s
+  Epoch 2 | Iter 4400/10359 | Loss: 0.671875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 423s
+  Epoch 2 | Iter 4500/10359 | Loss: 0.960938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 416s
+  Epoch 2 | Iter 4600/10359 | Loss: 1.109375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 409s
+  Epoch 2 | Iter 4700/10359 | Loss: 0.894531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 402s
+  Epoch 2 | Iter 4800/10359 | Loss: 0.435547 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 395s
+  Epoch 2 | Iter 4900/10359 | Loss: 0.539062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 388s
+  Epoch 2 | Iter 5000/10359 | Loss: 0.917969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 381s
+  Epoch 2 | Iter 5100/10359 | Loss: 0.968750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 374s
+  Epoch 2 | Iter 5200/10359 | Loss: 0.835938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 366s
+  Epoch 2 | Iter 5300/10359 | Loss: 0.683594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 359s
+  Epoch 2 | Iter 5400/10359 | Loss: 0.656250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 352s
+  Epoch 2 | Iter 5500/10359 | Loss: 0.863281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 345s
+  Epoch 2 | Iter 5600/10359 | Loss: 0.734375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 338s
+  Epoch 2 | Iter 5700/10359 | Loss: 0.843750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 331s
+  Epoch 2 | Iter 5800/10359 | Loss: 1.140625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 324s
+  Epoch 2 | Iter 5900/10359 | Loss: 0.687500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 317s
+  Epoch 2 | Iter 6000/10359 | Loss: 0.632812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 310s
+  Epoch 2 | Iter 6100/10359 | Loss: 0.980469 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 302s
+  Epoch 2 | Iter 6200/10359 | Loss: 0.574219 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 295s
+  Epoch 2 | Iter 6300/10359 | Loss: 0.906250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 288s
+  Epoch 2 | Iter 6400/10359 | Loss: 0.789062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 281s
+  Epoch 2 | Iter 6500/10359 | Loss: 0.384766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 274s
+  Epoch 2 | Iter 6600/10359 | Loss: 0.617188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 267s
+  Epoch 2 | Iter 6700/10359 | Loss: 0.617188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 260s
+  Epoch 2 | Iter 6800/10359 | Loss: 0.660156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 253s
+  Epoch 2 | Iter 6900/10359 | Loss: 0.792969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 246s
+  Epoch 2 | Iter 7000/10359 | Loss: 0.765625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 239s
+  Epoch 2 | Iter 7100/10359 | Loss: 0.699219 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 231s
+  Epoch 2 | Iter 7200/10359 | Loss: 1.226562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 224s
+  Epoch 2 | Iter 7300/10359 | Loss: 0.851562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 217s
+  Epoch 2 | Iter 7400/10359 | Loss: 0.625000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 210s
+  Epoch 2 | Iter 7500/10359 | Loss: 0.550781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 203s
+  Epoch 2 | Iter 7600/10359 | Loss: 1.046875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 196s
+  Epoch 2 | Iter 7700/10359 | Loss: 0.925781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 189s
+  Epoch 2 | Iter 7800/10359 | Loss: 0.546875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 182s
+  Epoch 2 | Iter 7900/10359 | Loss: 0.785156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 175s
+  Epoch 2 | Iter 8000/10359 | Loss: 0.570312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 168s
+  Epoch 2 | Iter 8100/10359 | Loss: 0.714844 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 160s
+  Epoch 2 | Iter 8200/10359 | Loss: 0.562500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 153s
+  Epoch 2 | Iter 8300/10359 | Loss: 0.427734 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 146s
+  Epoch 2 | Iter 8400/10359 | Loss: 0.996094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 139s
+  Epoch 2 | Iter 8500/10359 | Loss: 0.742188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 132s
+  Epoch 2 | Iter 8600/10359 | Loss: 0.914062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 125s
+  Epoch 2 | Iter 8700/10359 | Loss: 0.992188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 118s
+  Epoch 2 | Iter 8800/10359 | Loss: 0.707031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 111s
+  Epoch 2 | Iter 8900/10359 | Loss: 0.996094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 104s
+  Epoch 2 | Iter 9000/10359 | Loss: 0.464844 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 97s
+  Epoch 2 | Iter 9100/10359 | Loss: 0.964844 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 89s
+  Epoch 2 | Iter 9200/10359 | Loss: 0.679688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 82s
+  Epoch 2 | Iter 9300/10359 | Loss: 0.753906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 75s
+  Epoch 2 | Iter 9400/10359 | Loss: 0.683594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 68s
+  Epoch 2 | Iter 9500/10359 | Loss: 0.515625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 61s
+  Epoch 2 | Iter 9600/10359 | Loss: 0.523438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 2 | Iter 9700/10359 | Loss: 0.851562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 2 | Iter 9800/10359 | Loss: 0.800781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 2 | Iter 9900/10359 | Loss: 0.601562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 2 | Iter 10000/10359 | Loss: 0.691406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 25s
+  Epoch 2 | Iter 10100/10359 | Loss: 0.667969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 18s
+  Epoch 2 | Iter 10200/10359 | Loss: 0.578125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 2 | Iter 10300/10359 | Loss: 0.609375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 2 Complete | Time: 736s
+    Train Loss (1st elem): 0.7586607
+    Train Loss (full vec): 0.7586607
+    Vali Loss:  1.0413047
+    Test Loss:  0.9688050
+    Timing: Data:0% Fwd:35% Bwd:59% Opt:5%
+
+EarlyStopping counter: 1 out of 5
+    Current LR: 4.00e-05
+  Epoch 3 | Iter 100/10359 | Loss: 0.820312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 732s
+  Epoch 3 | Iter 200/10359 | Loss: 0.656250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 723s
+  Epoch 3 | Iter 300/10359 | Loss: 0.960938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 715s
+  Epoch 3 | Iter 400/10359 | Loss: 0.566406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 708s
+  Epoch 3 | Iter 500/10359 | Loss: 0.578125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 700s
+  Epoch 3 | Iter 600/10359 | Loss: 0.691406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 693s
+  Epoch 3 | Iter 700/10359 | Loss: 0.593750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 686s
+  Epoch 3 | Iter 800/10359 | Loss: 1.000000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 678s
+  Epoch 3 | Iter 900/10359 | Loss: 0.640625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 671s
+  Epoch 3 | Iter 1000/10359 | Loss: 0.628906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 664s
+  Epoch 3 | Iter 1100/10359 | Loss: 0.585938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 657s
+  Epoch 3 | Iter 1200/10359 | Loss: 0.492188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 650s
+  Epoch 3 | Iter 1300/10359 | Loss: 0.687500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 643s
+  Epoch 3 | Iter 1400/10359 | Loss: 0.632812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 636s
+  Epoch 3 | Iter 1500/10359 | Loss: 0.597656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 628s
+  Epoch 3 | Iter 1600/10359 | Loss: 0.597656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 621s
+  Epoch 3 | Iter 1700/10359 | Loss: 1.000000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 614s
+  Epoch 3 | Iter 1800/10359 | Loss: 0.478516 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 607s
+  Epoch 3 | Iter 1900/10359 | Loss: 0.617188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 600s
+  Epoch 3 | Iter 2000/10359 | Loss: 0.804688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 593s
+  Epoch 3 | Iter 2100/10359 | Loss: 0.578125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 586s
+  Epoch 3 | Iter 2200/10359 | Loss: 0.398438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 579s
+  Epoch 3 | Iter 2300/10359 | Loss: 0.746094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 572s
+  Epoch 3 | Iter 2400/10359 | Loss: 0.490234 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 565s
+  Epoch 3 | Iter 2500/10359 | Loss: 0.562500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 557s
+  Epoch 3 | Iter 2600/10359 | Loss: 0.578125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 550s
+  Epoch 3 | Iter 2700/10359 | Loss: 0.605469 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 543s
+  Epoch 3 | Iter 2800/10359 | Loss: 0.542969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 536s
+  Epoch 3 | Iter 2900/10359 | Loss: 0.707031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 529s
+  Epoch 3 | Iter 3000/10359 | Loss: 0.519531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 522s
+  Epoch 3 | Iter 3100/10359 | Loss: 0.554688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 515s
+  Epoch 3 | Iter 3200/10359 | Loss: 0.554688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 508s
+  Epoch 3 | Iter 3300/10359 | Loss: 0.750000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 501s
+  Epoch 3 | Iter 3400/10359 | Loss: 0.644531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 494s
+  Epoch 3 | Iter 3500/10359 | Loss: 0.941406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 487s
+  Epoch 3 | Iter 3600/10359 | Loss: 0.554688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 480s
+  Epoch 3 | Iter 3700/10359 | Loss: 0.531250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 473s
+  Epoch 3 | Iter 3800/10359 | Loss: 1.289062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 466s
+  Epoch 3 | Iter 3900/10359 | Loss: 0.800781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 458s
+  Epoch 3 | Iter 4000/10359 | Loss: 0.773438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 451s
+  Epoch 3 | Iter 4100/10359 | Loss: 0.890625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 444s
+  Epoch 3 | Iter 4200/10359 | Loss: 0.496094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 437s
+  Epoch 3 | Iter 4300/10359 | Loss: 0.609375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 430s
+  Epoch 3 | Iter 4400/10359 | Loss: 0.601562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 423s
+  Epoch 3 | Iter 4500/10359 | Loss: 0.722656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 416s
+  Epoch 3 | Iter 4600/10359 | Loss: 0.593750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 409s
+  Epoch 3 | Iter 4700/10359 | Loss: 0.925781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 402s
+  Epoch 3 | Iter 4800/10359 | Loss: 0.886719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 395s
+  Epoch 3 | Iter 4900/10359 | Loss: 0.863281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 388s
+  Epoch 3 | Iter 5000/10359 | Loss: 1.281250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 381s
+  Epoch 3 | Iter 5100/10359 | Loss: 0.644531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 373s
+  Epoch 3 | Iter 5200/10359 | Loss: 0.976562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 366s
+  Epoch 3 | Iter 5300/10359 | Loss: 0.443359 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 359s
+  Epoch 3 | Iter 5400/10359 | Loss: 0.746094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 352s
+  Epoch 3 | Iter 5500/10359 | Loss: 0.550781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 345s
+  Epoch 3 | Iter 5600/10359 | Loss: 0.535156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 338s
+  Epoch 3 | Iter 5700/10359 | Loss: 0.621094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 331s
+  Epoch 3 | Iter 5800/10359 | Loss: 0.730469 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 324s
+  Epoch 3 | Iter 5900/10359 | Loss: 0.531250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 317s
+  Epoch 3 | Iter 6000/10359 | Loss: 0.769531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 310s
+  Epoch 3 | Iter 6100/10359 | Loss: 0.455078 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 303s
+  Epoch 3 | Iter 6200/10359 | Loss: 0.460938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 295s
+  Epoch 3 | Iter 6300/10359 | Loss: 0.578125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 288s
+  Epoch 3 | Iter 6400/10359 | Loss: 0.781250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 281s
+  Epoch 3 | Iter 6500/10359 | Loss: 0.718750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 274s
+  Epoch 3 | Iter 6600/10359 | Loss: 0.347656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 267s
+  Epoch 3 | Iter 6700/10359 | Loss: 0.339844 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 260s
+  Epoch 3 | Iter 6800/10359 | Loss: 0.402344 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 253s
+  Epoch 3 | Iter 6900/10359 | Loss: 0.933594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 246s
+  Epoch 3 | Iter 7000/10359 | Loss: 0.396484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 239s
+  Epoch 3 | Iter 7100/10359 | Loss: 0.648438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 231s
+  Epoch 3 | Iter 7200/10359 | Loss: 0.332031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 224s
+  Epoch 3 | Iter 7300/10359 | Loss: 0.691406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 217s
+  Epoch 3 | Iter 7400/10359 | Loss: 0.480469 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 210s
+  Epoch 3 | Iter 7500/10359 | Loss: 0.333984 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 203s
+  Epoch 3 | Iter 7600/10359 | Loss: 0.710938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 196s
+  Epoch 3 | Iter 7700/10359 | Loss: 0.484375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 189s
+  Epoch 3 | Iter 7800/10359 | Loss: 0.652344 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 182s
+  Epoch 3 | Iter 7900/10359 | Loss: 0.302734 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 175s
+  Epoch 3 | Iter 8000/10359 | Loss: 0.406250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 168s
+  Epoch 3 | Iter 8100/10359 | Loss: 0.746094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 160s
+  Epoch 3 | Iter 8200/10359 | Loss: 0.357422 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 153s
+  Epoch 3 | Iter 8300/10359 | Loss: 0.287109 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 146s
+  Epoch 3 | Iter 8400/10359 | Loss: 0.519531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 139s
+  Epoch 3 | Iter 8500/10359 | Loss: 0.345703 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 132s
+  Epoch 3 | Iter 8600/10359 | Loss: 0.863281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 125s
+  Epoch 3 | Iter 8700/10359 | Loss: 0.408203 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 118s
+  Epoch 3 | Iter 8800/10359 | Loss: 0.294922 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 111s
+  Epoch 3 | Iter 8900/10359 | Loss: 0.644531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 104s
+  Epoch 3 | Iter 9000/10359 | Loss: 0.707031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 97s
+  Epoch 3 | Iter 9100/10359 | Loss: 0.343750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 89s
+  Epoch 3 | Iter 9200/10359 | Loss: 0.781250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 82s
+  Epoch 3 | Iter 9300/10359 | Loss: 0.742188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 75s
+  Epoch 3 | Iter 9400/10359 | Loss: 0.757812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 68s
+  Epoch 3 | Iter 9500/10359 | Loss: 0.441406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 61s
+  Epoch 3 | Iter 9600/10359 | Loss: 0.330078 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 3 | Iter 9700/10359 | Loss: 0.500000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 3 | Iter 9800/10359 | Loss: 0.333984 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 3 | Iter 9900/10359 | Loss: 0.235352 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 3 | Iter 10000/10359 | Loss: 0.361328 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 25s
+  Epoch 3 | Iter 10100/10359 | Loss: 0.291016 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 18s
+  Epoch 3 | Iter 10200/10359 | Loss: 0.238281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 3 | Iter 10300/10359 | Loss: 0.382812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 3 Complete | Time: 735s
+    Train Loss (1st elem): 0.5721397
+    Train Loss (full vec): 0.5721397
+    Vali Loss:  0.5400391
+    Test Loss:  0.5808209
+    Timing: Data:0% Fwd:35% Bwd:59% Opt:5%
+
+  Test loss improved --> 0.5808209 (epoch 3). Saving test-best model...
+Validation loss decreased (1.028020 --> 0.540039).  Saving model ...
+    Current LR: 4.00e-05
+  Epoch 4 | Iter 100/10359 | Loss: 0.347656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 735s
+  Epoch 4 | Iter 200/10359 | Loss: 0.310547 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 724s
+  Epoch 4 | Iter 300/10359 | Loss: 0.423828 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 716s
+  Epoch 4 | Iter 400/10359 | Loss: 0.351562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 709s
+  Epoch 4 | Iter 500/10359 | Loss: 0.824219 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 702s
+  Epoch 4 | Iter 600/10359 | Loss: 0.314453 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 697s
+  Epoch 4 | Iter 700/10359 | Loss: 0.539062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 689s
+  Epoch 4 | Iter 800/10359 | Loss: 0.472656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 683s
+  Epoch 4 | Iter 900/10359 | Loss: 0.247070 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 675s
+  Epoch 4 | Iter 1000/10359 | Loss: 0.369141 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 667s
+  Epoch 4 | Iter 1100/10359 | Loss: 0.390625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 660s
+  Epoch 4 | Iter 1200/10359 | Loss: 0.392578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 653s
+  Epoch 4 | Iter 1300/10359 | Loss: 0.355469 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 645s
+  Epoch 4 | Iter 1400/10359 | Loss: 0.271484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 638s
+  Epoch 4 | Iter 1500/10359 | Loss: 0.316406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 631s
+  Epoch 4 | Iter 1600/10359 | Loss: 0.306641 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 623s
+  Epoch 4 | Iter 1700/10359 | Loss: 0.417969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 616s
+  Epoch 4 | Iter 1800/10359 | Loss: 0.447266 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 609s
+  Epoch 4 | Iter 1900/10359 | Loss: 0.242188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 602s
+  Epoch 4 | Iter 2000/10359 | Loss: 0.191406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 595s
+  Epoch 4 | Iter 2100/10359 | Loss: 0.519531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 588s
+  Epoch 4 | Iter 2200/10359 | Loss: 0.570312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 580s
+  Epoch 4 | Iter 2300/10359 | Loss: 0.353516 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 573s
+  Epoch 4 | Iter 2400/10359 | Loss: 0.273438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 566s
+  Epoch 4 | Iter 2500/10359 | Loss: 0.527344 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 559s
+  Epoch 4 | Iter 2600/10359 | Loss: 0.310547 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 552s
+  Epoch 4 | Iter 2700/10359 | Loss: 0.486328 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 545s
+  Epoch 4 | Iter 2800/10359 | Loss: 0.314453 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 538s
+  Epoch 4 | Iter 2900/10359 | Loss: 0.429688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 531s
+  Epoch 4 | Iter 3000/10359 | Loss: 0.267578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 523s
+  Epoch 4 | Iter 3100/10359 | Loss: 0.279297 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 516s
+  Epoch 4 | Iter 3200/10359 | Loss: 0.392578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 509s
+  Epoch 4 | Iter 3300/10359 | Loss: 0.363281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 502s
+  Epoch 4 | Iter 3400/10359 | Loss: 0.445312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 495s
+  Epoch 4 | Iter 3500/10359 | Loss: 0.226562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 488s
+  Epoch 4 | Iter 3600/10359 | Loss: 0.367188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 481s
+  Epoch 4 | Iter 3700/10359 | Loss: 0.241211 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 473s
+  Epoch 4 | Iter 3800/10359 | Loss: 0.363281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 466s
+  Epoch 4 | Iter 3900/10359 | Loss: 0.253906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 459s
+  Epoch 4 | Iter 4000/10359 | Loss: 0.237305 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 452s
+  Epoch 4 | Iter 4100/10359 | Loss: 0.182617 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 445s
+  Epoch 4 | Iter 4200/10359 | Loss: 0.492188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 438s
+  Epoch 4 | Iter 4300/10359 | Loss: 0.390625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 431s
+  Epoch 4 | Iter 4400/10359 | Loss: 0.275391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 424s
+  Epoch 4 | Iter 4500/10359 | Loss: 0.425781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 416s
+  Epoch 4 | Iter 4600/10359 | Loss: 0.423828 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 409s
+  Epoch 4 | Iter 4700/10359 | Loss: 0.263672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 402s
+  Epoch 4 | Iter 4800/10359 | Loss: 0.292969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 395s
+  Epoch 4 | Iter 4900/10359 | Loss: 0.289062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 388s
+  Epoch 4 | Iter 5000/10359 | Loss: 0.376953 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 381s
+  Epoch 4 | Iter 5100/10359 | Loss: 0.251953 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 374s
+  Epoch 4 | Iter 5200/10359 | Loss: 0.412109 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 367s
+  Epoch 4 | Iter 5300/10359 | Loss: 0.255859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 360s
+  Epoch 4 | Iter 5400/10359 | Loss: 0.375000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 352s
+  Epoch 4 | Iter 5500/10359 | Loss: 0.484375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 345s
+  Epoch 4 | Iter 5600/10359 | Loss: 0.388672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 338s
+  Epoch 4 | Iter 5700/10359 | Loss: 0.267578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 331s
+  Epoch 4 | Iter 5800/10359 | Loss: 0.232422 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 324s
+  Epoch 4 | Iter 5900/10359 | Loss: 0.386719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 317s
+  Epoch 4 | Iter 6000/10359 | Loss: 0.330078 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 310s
+  Epoch 4 | Iter 6100/10359 | Loss: 0.198242 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 303s
+  Epoch 4 | Iter 6200/10359 | Loss: 0.470703 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 296s
+  Epoch 4 | Iter 6300/10359 | Loss: 0.369141 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 288s
+  Epoch 4 | Iter 6400/10359 | Loss: 0.231445 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 281s
+  Epoch 4 | Iter 6500/10359 | Loss: 0.248047 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 274s
+  Epoch 4 | Iter 6600/10359 | Loss: 0.328125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 267s
+  Epoch 4 | Iter 6700/10359 | Loss: 0.318359 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 260s
+  Epoch 4 | Iter 6800/10359 | Loss: 0.279297 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 253s
+  Epoch 4 | Iter 6900/10359 | Loss: 0.333984 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 246s
+  Epoch 4 | Iter 7000/10359 | Loss: 0.251953 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 239s
+  Epoch 4 | Iter 7100/10359 | Loss: 0.245117 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 232s
+  Epoch 4 | Iter 7200/10359 | Loss: 0.298828 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 224s
+  Epoch 4 | Iter 7300/10359 | Loss: 0.326172 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 217s
+  Epoch 4 | Iter 7400/10359 | Loss: 0.208008 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 210s
+  Epoch 4 | Iter 7500/10359 | Loss: 0.294922 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 203s
+  Epoch 4 | Iter 7600/10359 | Loss: 0.296875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 196s
+  Epoch 4 | Iter 7700/10359 | Loss: 0.275391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 189s
+  Epoch 4 | Iter 7800/10359 | Loss: 0.453125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 182s
+  Epoch 4 | Iter 7900/10359 | Loss: 0.259766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 175s
+  Epoch 4 | Iter 8000/10359 | Loss: 0.255859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 168s
+  Epoch 4 | Iter 8100/10359 | Loss: 0.414062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 161s
+  Epoch 4 | Iter 8200/10359 | Loss: 0.259766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 153s
+  Epoch 4 | Iter 8300/10359 | Loss: 0.388672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 146s
+  Epoch 4 | Iter 8400/10359 | Loss: 0.476562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 139s
+  Epoch 4 | Iter 8500/10359 | Loss: 0.373047 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 132s
+  Epoch 4 | Iter 8600/10359 | Loss: 0.259766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 125s
+  Epoch 4 | Iter 8700/10359 | Loss: 0.167969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 118s
+  Epoch 4 | Iter 8800/10359 | Loss: 0.227539 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 111s
+  Epoch 4 | Iter 8900/10359 | Loss: 0.228516 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 104s
+  Epoch 4 | Iter 9000/10359 | Loss: 0.201172 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 97s
+  Epoch 4 | Iter 9100/10359 | Loss: 0.546875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 89s
+  Epoch 4 | Iter 9200/10359 | Loss: 0.375000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 82s
+  Epoch 4 | Iter 9300/10359 | Loss: 0.378906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 75s
+  Epoch 4 | Iter 9400/10359 | Loss: 0.318359 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 68s
+  Epoch 4 | Iter 9500/10359 | Loss: 0.318359 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 61s
+  Epoch 4 | Iter 9600/10359 | Loss: 0.237305 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 4 | Iter 9700/10359 | Loss: 0.193359 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 4 | Iter 9800/10359 | Loss: 0.248047 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 4 | Iter 9900/10359 | Loss: 0.396484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 4 | Iter 10000/10359 | Loss: 0.230469 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 26s
+  Epoch 4 | Iter 10100/10359 | Loss: 0.263672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 18s
+  Epoch 4 | Iter 10200/10359 | Loss: 0.234375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 4 | Iter 10300/10359 | Loss: 0.204102 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 4 Complete | Time: 736s
+    Train Loss (1st elem): 0.3236110
+    Train Loss (full vec): 0.3236110
+    Vali Loss:  0.4424641
+    Test Loss:  0.5217291
+    Timing: Data:0% Fwd:35% Bwd:59% Opt:5%
+
+  Test loss improved --> 0.5217291 (epoch 4). Saving test-best model...
+Validation loss decreased (0.540039 --> 0.442464).  Saving model ...
+    Current LR: 4.00e-05
+  Epoch 5 | Iter 100/10359 | Loss: 0.421875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 734s
+  Epoch 5 | Iter 200/10359 | Loss: 0.312500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 724s
+  Epoch 5 | Iter 300/10359 | Loss: 0.318359 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 716s
+  Epoch 5 | Iter 400/10359 | Loss: 0.300781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 708s
+  Epoch 5 | Iter 500/10359 | Loss: 0.222656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 701s
+  Epoch 5 | Iter 600/10359 | Loss: 0.186523 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 693s
+  Epoch 5 | Iter 700/10359 | Loss: 0.294922 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 686s
+  Epoch 5 | Iter 800/10359 | Loss: 0.265625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 679s
+  Epoch 5 | Iter 900/10359 | Loss: 0.187500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 672s
+  Epoch 5 | Iter 1000/10359 | Loss: 0.234375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 665s
+  Epoch 5 | Iter 1100/10359 | Loss: 0.414062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 658s
+  Epoch 5 | Iter 1200/10359 | Loss: 0.337891 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 651s
+  Epoch 5 | Iter 1300/10359 | Loss: 0.253906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 644s
+  Epoch 5 | Iter 1400/10359 | Loss: 0.218750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 636s
+  Epoch 5 | Iter 1500/10359 | Loss: 0.386719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 629s
+  Epoch 5 | Iter 1600/10359 | Loss: 0.314453 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 622s
+  Epoch 5 | Iter 1700/10359 | Loss: 0.216797 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 615s
+  Epoch 5 | Iter 1800/10359 | Loss: 0.359375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 608s
+  Epoch 5 | Iter 1900/10359 | Loss: 0.269531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 601s
+  Epoch 5 | Iter 2000/10359 | Loss: 0.275391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 594s
+  Epoch 5 | Iter 2100/10359 | Loss: 0.386719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 587s
+  Epoch 5 | Iter 2200/10359 | Loss: 0.166992 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 580s
+  Epoch 5 | Iter 2300/10359 | Loss: 0.183594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 573s
+  Epoch 5 | Iter 2400/10359 | Loss: 0.169922 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 565s
+  Epoch 5 | Iter 2500/10359 | Loss: 0.283203 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 558s
+  Epoch 5 | Iter 2600/10359 | Loss: 0.333984 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 551s
+  Epoch 5 | Iter 2700/10359 | Loss: 0.250000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 544s
+  Epoch 5 | Iter 2800/10359 | Loss: 0.273438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 537s
+  Epoch 5 | Iter 2900/10359 | Loss: 0.234375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 530s
+  Epoch 5 | Iter 3000/10359 | Loss: 0.320312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 523s
+  Epoch 5 | Iter 3100/10359 | Loss: 0.247070 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 515s
+  Epoch 5 | Iter 3200/10359 | Loss: 0.287109 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 508s
+  Epoch 5 | Iter 3300/10359 | Loss: 0.234375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 501s
+  Epoch 5 | Iter 3400/10359 | Loss: 0.223633 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 494s
+  Epoch 5 | Iter 3500/10359 | Loss: 0.238281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 487s
+  Epoch 5 | Iter 3600/10359 | Loss: 0.281250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 480s
+  Epoch 5 | Iter 3700/10359 | Loss: 0.353516 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 473s
+  Epoch 5 | Iter 3800/10359 | Loss: 0.210938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 466s
+  Epoch 5 | Iter 3900/10359 | Loss: 0.292969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 458s
+  Epoch 5 | Iter 4000/10359 | Loss: 0.221680 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 451s
+  Epoch 5 | Iter 4100/10359 | Loss: 0.187500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 444s
+  Epoch 5 | Iter 4200/10359 | Loss: 0.275391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 437s
+  Epoch 5 | Iter 4300/10359 | Loss: 0.316406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 430s
+  Epoch 5 | Iter 4400/10359 | Loss: 0.160156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 423s
+  Epoch 5 | Iter 4500/10359 | Loss: 0.176758 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 416s
+  Epoch 5 | Iter 4600/10359 | Loss: 0.447266 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 409s
+  Epoch 5 | Iter 4700/10359 | Loss: 0.214844 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 402s
+  Epoch 5 | Iter 4800/10359 | Loss: 0.320312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 395s
+  Epoch 5 | Iter 4900/10359 | Loss: 0.412109 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 388s
+  Epoch 5 | Iter 5000/10359 | Loss: 0.242188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 381s
+  Epoch 5 | Iter 5100/10359 | Loss: 0.371094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 373s
+  Epoch 5 | Iter 5200/10359 | Loss: 0.251953 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 366s
+  Epoch 5 | Iter 5300/10359 | Loss: 0.247070 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 359s
+  Epoch 5 | Iter 5400/10359 | Loss: 0.333984 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 352s
+  Epoch 5 | Iter 5500/10359 | Loss: 0.236328 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 345s
+  Epoch 5 | Iter 5600/10359 | Loss: 0.251953 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 338s
+  Epoch 5 | Iter 5700/10359 | Loss: 0.166992 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 331s
+  Epoch 5 | Iter 5800/10359 | Loss: 0.185547 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 324s
+  Epoch 5 | Iter 5900/10359 | Loss: 0.201172 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 317s
+  Epoch 5 | Iter 6000/10359 | Loss: 0.455078 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 310s
+  Epoch 5 | Iter 6100/10359 | Loss: 0.159180 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 302s
+  Epoch 5 | Iter 6200/10359 | Loss: 0.351562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 295s
+  Epoch 5 | Iter 6300/10359 | Loss: 0.188477 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 288s
+  Epoch 5 | Iter 6400/10359 | Loss: 0.205078 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 281s
+  Epoch 5 | Iter 6500/10359 | Loss: 0.179688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 274s
+  Epoch 5 | Iter 6600/10359 | Loss: 0.209961 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 267s
+  Epoch 5 | Iter 6700/10359 | Loss: 0.275391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 260s
+  Epoch 5 | Iter 6800/10359 | Loss: 0.228516 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 253s
+  Epoch 5 | Iter 6900/10359 | Loss: 0.212891 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 246s
+  Epoch 5 | Iter 7000/10359 | Loss: 0.332031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 239s
+  Epoch 5 | Iter 7100/10359 | Loss: 0.249023 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 231s
+  Epoch 5 | Iter 7200/10359 | Loss: 0.230469 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 224s
+  Epoch 5 | Iter 7300/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 217s
+  Epoch 5 | Iter 7400/10359 | Loss: 0.302734 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 210s
+  Epoch 5 | Iter 7500/10359 | Loss: 0.285156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 203s
+  Epoch 5 | Iter 7600/10359 | Loss: 0.439453 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 196s
+  Epoch 5 | Iter 7700/10359 | Loss: 0.242188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 189s
+  Epoch 5 | Iter 7800/10359 | Loss: 0.209961 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 182s
+  Epoch 5 | Iter 7900/10359 | Loss: 0.247070 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 175s
+  Epoch 5 | Iter 8000/10359 | Loss: 0.205078 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 168s
+  Epoch 5 | Iter 8100/10359 | Loss: 0.211914 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 161s
+  Epoch 5 | Iter 8200/10359 | Loss: 0.332031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 154s
+  Epoch 5 | Iter 8300/10359 | Loss: 0.223633 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 147s
+  Epoch 5 | Iter 8400/10359 | Loss: 0.232422 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 140s
+  Epoch 5 | Iter 8500/10359 | Loss: 0.408203 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 133s
+  Epoch 5 | Iter 8600/10359 | Loss: 0.320312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 126s
+  Epoch 5 | Iter 8700/10359 | Loss: 0.251953 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 118s
+  Epoch 5 | Iter 8800/10359 | Loss: 0.247070 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 111s
+  Epoch 5 | Iter 8900/10359 | Loss: 0.216797 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 104s
+  Epoch 5 | Iter 9000/10359 | Loss: 0.437500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 97s
+  Epoch 5 | Iter 9100/10359 | Loss: 0.242188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 90s
+  Epoch 5 | Iter 9200/10359 | Loss: 0.232422 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 83s
+  Epoch 5 | Iter 9300/10359 | Loss: 0.192383 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 76s
+  Epoch 5 | Iter 9400/10359 | Loss: 0.192383 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 68s
+  Epoch 5 | Iter 9500/10359 | Loss: 0.209961 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 61s
+  Epoch 5 | Iter 9600/10359 | Loss: 0.212891 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 5 | Iter 9700/10359 | Loss: 0.137695 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 5 | Iter 9800/10359 | Loss: 0.170898 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 5 | Iter 9900/10359 | Loss: 0.214844 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 5 | Iter 10000/10359 | Loss: 0.245117 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 26s
+  Epoch 5 | Iter 10100/10359 | Loss: 0.171875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 18s
+  Epoch 5 | Iter 10200/10359 | Loss: 0.253906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 5 | Iter 10300/10359 | Loss: 0.178711 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 5 Complete | Time: 738s
+    Train Loss (1st elem): 0.2487290
+    Train Loss (full vec): 0.2487290
+    Vali Loss:  0.4231837
+    Test Loss:  0.4946248
+    Timing: Data:0% Fwd:35% Bwd:59% Opt:5%
+
+  Test loss improved --> 0.4946248 (epoch 5). Saving test-best model...
+Validation loss decreased (0.442464 --> 0.423184).  Saving model ...
+    Current LR: 4.00e-05
+  Epoch 6 | Iter 100/10359 | Loss: 0.184570 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 735s
+  Epoch 6 | Iter 200/10359 | Loss: 0.231445 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 724s
+  Epoch 6 | Iter 300/10359 | Loss: 0.255859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 716s
+  Epoch 6 | Iter 400/10359 | Loss: 0.318359 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 708s
+  Epoch 6 | Iter 500/10359 | Loss: 0.306641 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 701s
+  Epoch 6 | Iter 600/10359 | Loss: 0.180664 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 693s
+  Epoch 6 | Iter 700/10359 | Loss: 0.227539 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 686s
+  Epoch 6 | Iter 800/10359 | Loss: 0.140625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 678s
+  Epoch 6 | Iter 900/10359 | Loss: 0.185547 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 671s
+  Epoch 6 | Iter 1000/10359 | Loss: 0.194336 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 666s
+  Epoch 6 | Iter 1100/10359 | Loss: 0.245117 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 658s
+  Epoch 6 | Iter 1200/10359 | Loss: 0.187500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 652s
+  Epoch 6 | Iter 1300/10359 | Loss: 0.232422 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 646s
+  Epoch 6 | Iter 1400/10359 | Loss: 0.154297 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 638s
+  Epoch 6 | Iter 1500/10359 | Loss: 0.195312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 631s
+  Epoch 6 | Iter 1600/10359 | Loss: 0.208008 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 624s
+  Epoch 6 | Iter 1700/10359 | Loss: 0.378906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 616s
+  Epoch 6 | Iter 1800/10359 | Loss: 0.279297 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 609s
+  Epoch 6 | Iter 1900/10359 | Loss: 0.117188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 602s
+  Epoch 6 | Iter 2000/10359 | Loss: 0.176758 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 595s
+  Epoch 6 | Iter 2100/10359 | Loss: 0.287109 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 588s
+  Epoch 6 | Iter 2200/10359 | Loss: 0.147461 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 581s
+  Epoch 6 | Iter 2300/10359 | Loss: 0.201172 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 573s
+  Epoch 6 | Iter 2400/10359 | Loss: 0.170898 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 566s
+  Epoch 6 | Iter 2500/10359 | Loss: 0.220703 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 559s
+  Epoch 6 | Iter 2600/10359 | Loss: 0.318359 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 552s
+  Epoch 6 | Iter 2700/10359 | Loss: 0.164062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 545s
+  Epoch 6 | Iter 2800/10359 | Loss: 0.183594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 538s
+  Epoch 6 | Iter 2900/10359 | Loss: 0.188477 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 531s
+  Epoch 6 | Iter 3000/10359 | Loss: 0.245117 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 523s
+  Epoch 6 | Iter 3100/10359 | Loss: 0.160156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 516s
+  Epoch 6 | Iter 3200/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 509s
+  Epoch 6 | Iter 3300/10359 | Loss: 0.176758 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 502s
+  Epoch 6 | Iter 3400/10359 | Loss: 0.185547 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 495s
+  Epoch 6 | Iter 3500/10359 | Loss: 0.279297 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 488s
+  Epoch 6 | Iter 3600/10359 | Loss: 0.240234 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 480s
+  Epoch 6 | Iter 3700/10359 | Loss: 0.170898 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 473s
+  Epoch 6 | Iter 3800/10359 | Loss: 0.345703 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 466s
+  Epoch 6 | Iter 3900/10359 | Loss: 0.137695 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 459s
+  Epoch 6 | Iter 4000/10359 | Loss: 0.149414 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 452s
+  Epoch 6 | Iter 4100/10359 | Loss: 0.241211 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 445s
+  Epoch 6 | Iter 4200/10359 | Loss: 0.341797 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 438s
+  Epoch 6 | Iter 4300/10359 | Loss: 0.200195 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 431s
+  Epoch 6 | Iter 4400/10359 | Loss: 0.187500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 423s
+  Epoch 6 | Iter 4500/10359 | Loss: 0.298828 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 416s
+  Epoch 6 | Iter 4600/10359 | Loss: 0.291016 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 409s
+  Epoch 6 | Iter 4700/10359 | Loss: 0.215820 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 402s
+  Epoch 6 | Iter 4800/10359 | Loss: 0.255859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 395s
+  Epoch 6 | Iter 4900/10359 | Loss: 0.166992 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 388s
+  Epoch 6 | Iter 5000/10359 | Loss: 0.123047 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 381s
+  Epoch 6 | Iter 5100/10359 | Loss: 0.237305 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 374s
+  Epoch 6 | Iter 5200/10359 | Loss: 0.221680 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 367s
+  Epoch 6 | Iter 5300/10359 | Loss: 0.227539 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 359s
+  Epoch 6 | Iter 5400/10359 | Loss: 0.203125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 352s
+  Epoch 6 | Iter 5500/10359 | Loss: 0.155273 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 345s
+  Epoch 6 | Iter 5600/10359 | Loss: 0.184570 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 338s
+  Epoch 6 | Iter 5700/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 331s
+  Epoch 6 | Iter 5800/10359 | Loss: 0.155273 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 324s
+  Epoch 6 | Iter 5900/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 317s
+  Epoch 6 | Iter 6000/10359 | Loss: 0.239258 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 310s
+  Epoch 6 | Iter 6100/10359 | Loss: 0.289062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 303s
+  Epoch 6 | Iter 6200/10359 | Loss: 0.222656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 295s
+  Epoch 6 | Iter 6300/10359 | Loss: 0.178711 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 288s
+  Epoch 6 | Iter 6400/10359 | Loss: 0.318359 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 281s
+  Epoch 6 | Iter 6500/10359 | Loss: 0.186523 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 274s
+  Epoch 6 | Iter 6600/10359 | Loss: 0.289062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 267s
+  Epoch 6 | Iter 6700/10359 | Loss: 0.271484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 260s
+  Epoch 6 | Iter 6800/10359 | Loss: 0.177734 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 253s
+  Epoch 6 | Iter 6900/10359 | Loss: 0.168945 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 246s
+  Epoch 6 | Iter 7000/10359 | Loss: 0.148438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 239s
+  Epoch 6 | Iter 7100/10359 | Loss: 0.267578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 232s
+  Epoch 6 | Iter 7200/10359 | Loss: 0.257812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 224s
+  Epoch 6 | Iter 7300/10359 | Loss: 0.115723 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 217s
+  Epoch 6 | Iter 7400/10359 | Loss: 0.273438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 210s
+  Epoch 6 | Iter 7500/10359 | Loss: 0.220703 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 203s
+  Epoch 6 | Iter 7600/10359 | Loss: 0.263672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 196s
+  Epoch 6 | Iter 7700/10359 | Loss: 0.161133 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 189s
+  Epoch 6 | Iter 7800/10359 | Loss: 0.200195 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 182s
+  Epoch 6 | Iter 7900/10359 | Loss: 0.227539 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 175s
+  Epoch 6 | Iter 8000/10359 | Loss: 0.194336 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 168s
+  Epoch 6 | Iter 8100/10359 | Loss: 0.178711 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 161s
+  Epoch 6 | Iter 8200/10359 | Loss: 0.304688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 153s
+  Epoch 6 | Iter 8300/10359 | Loss: 0.236328 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 146s
+  Epoch 6 | Iter 8400/10359 | Loss: 0.177734 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 139s
+  Epoch 6 | Iter 8500/10359 | Loss: 0.271484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 132s
+  Epoch 6 | Iter 8600/10359 | Loss: 0.181641 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 125s
+  Epoch 6 | Iter 8700/10359 | Loss: 0.208008 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 118s
+  Epoch 6 | Iter 8800/10359 | Loss: 0.213867 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 111s
+  Epoch 6 | Iter 8900/10359 | Loss: 0.192383 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 104s
+  Epoch 6 | Iter 9000/10359 | Loss: 0.173828 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 97s
+  Epoch 6 | Iter 9100/10359 | Loss: 0.140625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 89s
+  Epoch 6 | Iter 9200/10359 | Loss: 0.241211 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 82s
+  Epoch 6 | Iter 9300/10359 | Loss: 0.175781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 75s
+  Epoch 6 | Iter 9400/10359 | Loss: 0.320312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 68s
+  Epoch 6 | Iter 9500/10359 | Loss: 0.162109 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 61s
+  Epoch 6 | Iter 9600/10359 | Loss: 0.184570 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 6 | Iter 9700/10359 | Loss: 0.178711 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 6 | Iter 9800/10359 | Loss: 0.275391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 6 | Iter 9900/10359 | Loss: 0.292969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 6 | Iter 10000/10359 | Loss: 0.199219 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 26s
+  Epoch 6 | Iter 10100/10359 | Loss: 0.178711 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 18s
+  Epoch 6 | Iter 10200/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 6 | Iter 10300/10359 | Loss: 0.261719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 6 Complete | Time: 736s
+    Train Loss (1st elem): 0.2129193
+    Train Loss (full vec): 0.2129193
+    Vali Loss:  0.4126100
+    Test Loss:  0.4771407
+    Timing: Data:0% Fwd:35% Bwd:59% Opt:5%
+
+  Test loss improved --> 0.4771407 (epoch 6). Saving test-best model...
+Validation loss decreased (0.423184 --> 0.412610).  Saving model ...
+    Current LR: 4.00e-05
+  Epoch 7 | Iter 100/10359 | Loss: 0.148438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 734s
+  Epoch 7 | Iter 200/10359 | Loss: 0.154297 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 724s
+  Epoch 7 | Iter 300/10359 | Loss: 0.173828 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 716s
+  Epoch 7 | Iter 400/10359 | Loss: 0.202148 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 709s
+  Epoch 7 | Iter 500/10359 | Loss: 0.167969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 702s
+  Epoch 7 | Iter 600/10359 | Loss: 0.195312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 694s
+  Epoch 7 | Iter 700/10359 | Loss: 0.214844 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 687s
+  Epoch 7 | Iter 800/10359 | Loss: 0.234375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 679s
+  Epoch 7 | Iter 900/10359 | Loss: 0.243164 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 672s
+  Epoch 7 | Iter 1000/10359 | Loss: 0.223633 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 665s
+  Epoch 7 | Iter 1100/10359 | Loss: 0.170898 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 657s
+  Epoch 7 | Iter 1200/10359 | Loss: 0.217773 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 650s
+  Epoch 7 | Iter 1300/10359 | Loss: 0.166992 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 643s
+  Epoch 7 | Iter 1400/10359 | Loss: 0.191406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 636s
+  Epoch 7 | Iter 1500/10359 | Loss: 0.188477 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 629s
+  Epoch 7 | Iter 1600/10359 | Loss: 0.202148 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 622s
+  Epoch 7 | Iter 1700/10359 | Loss: 0.259766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 614s
+  Epoch 7 | Iter 1800/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 607s
+  Epoch 7 | Iter 1900/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 600s
+  Epoch 7 | Iter 2000/10359 | Loss: 0.145508 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 593s
+  Epoch 7 | Iter 2100/10359 | Loss: 0.203125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 586s
+  Epoch 7 | Iter 2200/10359 | Loss: 0.251953 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 579s
+  Epoch 7 | Iter 2300/10359 | Loss: 0.207031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 572s
+  Epoch 7 | Iter 2400/10359 | Loss: 0.192383 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 565s
+  Epoch 7 | Iter 2500/10359 | Loss: 0.169922 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 558s
+  Epoch 7 | Iter 2600/10359 | Loss: 0.267578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 551s
+  Epoch 7 | Iter 2700/10359 | Loss: 0.240234 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 544s
+  Epoch 7 | Iter 2800/10359 | Loss: 0.149414 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 536s
+  Epoch 7 | Iter 2900/10359 | Loss: 0.146484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 529s
+  Epoch 7 | Iter 3000/10359 | Loss: 0.203125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 522s
+  Epoch 7 | Iter 3100/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 515s
+  Epoch 7 | Iter 3200/10359 | Loss: 0.179688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 508s
+  Epoch 7 | Iter 3300/10359 | Loss: 0.180664 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 501s
+  Epoch 7 | Iter 3400/10359 | Loss: 0.209961 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 494s
+  Epoch 7 | Iter 3500/10359 | Loss: 0.188477 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 487s
+  Epoch 7 | Iter 3600/10359 | Loss: 0.209961 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 480s
+  Epoch 7 | Iter 3700/10359 | Loss: 0.133789 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 472s
+  Epoch 7 | Iter 3800/10359 | Loss: 0.144531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 465s
+  Epoch 7 | Iter 3900/10359 | Loss: 0.166016 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 458s
+  Epoch 7 | Iter 4000/10359 | Loss: 0.169922 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 451s
+  Epoch 7 | Iter 4100/10359 | Loss: 0.206055 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 444s
+  Epoch 7 | Iter 4200/10359 | Loss: 0.200195 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 437s
+  Epoch 7 | Iter 4300/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 430s
+  Epoch 7 | Iter 4400/10359 | Loss: 0.184570 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 423s
+  Epoch 7 | Iter 4500/10359 | Loss: 0.191406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 416s
+  Epoch 7 | Iter 4600/10359 | Loss: 0.186523 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 408s
+  Epoch 7 | Iter 4700/10359 | Loss: 0.151367 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 401s
+  Epoch 7 | Iter 4800/10359 | Loss: 0.199219 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 394s
+  Epoch 7 | Iter 4900/10359 | Loss: 0.197266 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 387s
+  Epoch 7 | Iter 5000/10359 | Loss: 0.201172 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 380s
+  Epoch 7 | Iter 5100/10359 | Loss: 0.292969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 373s
+  Epoch 7 | Iter 5200/10359 | Loss: 0.257812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 366s
+  Epoch 7 | Iter 5300/10359 | Loss: 0.154297 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 359s
+  Epoch 7 | Iter 5400/10359 | Loss: 0.201172 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 352s
+  Epoch 7 | Iter 5500/10359 | Loss: 0.207031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 345s
+  Epoch 7 | Iter 5600/10359 | Loss: 0.240234 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 338s
+  Epoch 7 | Iter 5700/10359 | Loss: 0.188477 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 331s
+  Epoch 7 | Iter 5800/10359 | Loss: 0.165039 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 324s
+  Epoch 7 | Iter 5900/10359 | Loss: 0.179688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 316s
+  Epoch 7 | Iter 6000/10359 | Loss: 0.223633 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 309s
+  Epoch 7 | Iter 6100/10359 | Loss: 0.238281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 302s
+  Epoch 7 | Iter 6200/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 295s
+  Epoch 7 | Iter 6300/10359 | Loss: 0.203125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 288s
+  Epoch 7 | Iter 6400/10359 | Loss: 0.174805 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 281s
+  Epoch 7 | Iter 6500/10359 | Loss: 0.226562 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 274s
+  Epoch 7 | Iter 6600/10359 | Loss: 0.136719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 267s
+  Epoch 7 | Iter 6700/10359 | Loss: 0.231445 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 260s
+  Epoch 7 | Iter 6800/10359 | Loss: 0.179688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 253s
+  Epoch 7 | Iter 6900/10359 | Loss: 0.174805 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 245s
+  Epoch 7 | Iter 7000/10359 | Loss: 0.166992 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 238s
+  Epoch 7 | Iter 7100/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 231s
+  Epoch 7 | Iter 7200/10359 | Loss: 0.257812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 224s
+  Epoch 7 | Iter 7300/10359 | Loss: 0.109863 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 217s
+  Epoch 7 | Iter 7400/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 210s
+  Epoch 7 | Iter 7500/10359 | Loss: 0.121094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 203s
+  Epoch 7 | Iter 7600/10359 | Loss: 0.154297 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 196s
+  Epoch 7 | Iter 7700/10359 | Loss: 0.152344 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 189s
+  Epoch 7 | Iter 7800/10359 | Loss: 0.147461 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 182s
+  Epoch 7 | Iter 7900/10359 | Loss: 0.221680 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 174s
+  Epoch 7 | Iter 8000/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 167s
+  Epoch 7 | Iter 8100/10359 | Loss: 0.178711 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 160s
+  Epoch 7 | Iter 8200/10359 | Loss: 0.183594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 153s
+  Epoch 7 | Iter 8300/10359 | Loss: 0.218750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 146s
+  Epoch 7 | Iter 8400/10359 | Loss: 0.186523 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 139s
+  Epoch 7 | Iter 8500/10359 | Loss: 0.151367 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 132s
+  Epoch 7 | Iter 8600/10359 | Loss: 0.164062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 125s
+  Epoch 7 | Iter 8700/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 118s
+  Epoch 7 | Iter 8800/10359 | Loss: 0.255859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 111s
+  Epoch 7 | Iter 8900/10359 | Loss: 0.194336 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 103s
+  Epoch 7 | Iter 9000/10359 | Loss: 0.243164 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 96s
+  Epoch 7 | Iter 9100/10359 | Loss: 0.255859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 89s
+  Epoch 7 | Iter 9200/10359 | Loss: 0.171875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 82s
+  Epoch 7 | Iter 9300/10359 | Loss: 0.209961 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 75s
+  Epoch 7 | Iter 9400/10359 | Loss: 0.205078 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 68s
+  Epoch 7 | Iter 9500/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 61s
+  Epoch 7 | Iter 9600/10359 | Loss: 0.159180 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 7 | Iter 9700/10359 | Loss: 0.132812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 7 | Iter 9800/10359 | Loss: 0.238281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 7 | Iter 9900/10359 | Loss: 0.113281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 7 | Iter 10000/10359 | Loss: 0.127930 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 25s
+  Epoch 7 | Iter 10100/10359 | Loss: 0.139648 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 18s
+  Epoch 7 | Iter 10200/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 7 | Iter 10300/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 7 Complete | Time: 735s
+    Train Loss (1st elem): 0.1896338
+    Train Loss (full vec): 0.1896338
+    Vali Loss:  0.3908864
+    Test Loss:  0.4830289
+    Timing: Data:0% Fwd:35% Bwd:59% Opt:5%
+
+Validation loss decreased (0.412610 --> 0.390886).  Saving model ...
+    Current LR: 4.00e-05
+  Epoch 8 | Iter 100/10359 | Loss: 0.160156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 745s
+  Epoch 8 | Iter 200/10359 | Loss: 0.182617 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 730s
+  Epoch 8 | Iter 300/10359 | Loss: 0.187500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 720s
+  Epoch 8 | Iter 400/10359 | Loss: 0.190430 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 710s
+  Epoch 8 | Iter 500/10359 | Loss: 0.168945 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 702s
+  Epoch 8 | Iter 600/10359 | Loss: 0.197266 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 695s
+  Epoch 8 | Iter 700/10359 | Loss: 0.182617 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 687s
+  Epoch 8 | Iter 800/10359 | Loss: 0.175781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 680s
+  Epoch 8 | Iter 900/10359 | Loss: 0.217773 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 672s
+  Epoch 8 | Iter 1000/10359 | Loss: 0.192383 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 665s
+  Epoch 8 | Iter 1100/10359 | Loss: 0.209961 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 658s
+  Epoch 8 | Iter 1200/10359 | Loss: 0.177734 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 651s
+  Epoch 8 | Iter 1300/10359 | Loss: 0.203125 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 644s
+  Epoch 8 | Iter 1400/10359 | Loss: 0.176758 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 637s
+  Epoch 8 | Iter 1500/10359 | Loss: 0.159180 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 630s
+  Epoch 8 | Iter 1600/10359 | Loss: 0.271484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 623s
+  Epoch 8 | Iter 1700/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 616s
+  Epoch 8 | Iter 1800/10359 | Loss: 0.172852 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 609s
+  Epoch 8 | Iter 1900/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 602s
+  Epoch 8 | Iter 2000/10359 | Loss: 0.158203 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 595s
+  Epoch 8 | Iter 2100/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 588s
+  Epoch 8 | Iter 2200/10359 | Loss: 0.191406 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 581s
+  Epoch 8 | Iter 2300/10359 | Loss: 0.129883 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 574s
+  Epoch 8 | Iter 2400/10359 | Loss: 0.163086 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 566s
+  Epoch 8 | Iter 2500/10359 | Loss: 0.234375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 559s
+  Epoch 8 | Iter 2600/10359 | Loss: 0.197266 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 552s
+  Epoch 8 | Iter 2700/10359 | Loss: 0.126953 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 545s
+  Epoch 8 | Iter 2800/10359 | Loss: 0.151367 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 538s
+  Epoch 8 | Iter 2900/10359 | Loss: 0.164062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 531s
+  Epoch 8 | Iter 3000/10359 | Loss: 0.154297 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 524s
+  Epoch 8 | Iter 3100/10359 | Loss: 0.103027 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 516s
+  Epoch 8 | Iter 3200/10359 | Loss: 0.146484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 509s
+  Epoch 8 | Iter 3300/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 502s
+  Epoch 8 | Iter 3400/10359 | Loss: 0.210938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 495s
+  Epoch 8 | Iter 3500/10359 | Loss: 0.172852 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 488s
+  Epoch 8 | Iter 3600/10359 | Loss: 0.175781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 481s
+  Epoch 8 | Iter 3700/10359 | Loss: 0.172852 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 474s
+  Epoch 8 | Iter 3800/10359 | Loss: 0.174805 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 467s
+  Epoch 8 | Iter 3900/10359 | Loss: 0.117188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 459s
+  Epoch 8 | Iter 4000/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 452s
+  Epoch 8 | Iter 4100/10359 | Loss: 0.159180 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 445s
+  Epoch 8 | Iter 4200/10359 | Loss: 0.156250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 438s
+  Epoch 8 | Iter 4300/10359 | Loss: 0.170898 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 431s
+  Epoch 8 | Iter 4400/10359 | Loss: 0.188477 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 424s
+  Epoch 8 | Iter 4500/10359 | Loss: 0.179688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 417s
+  Epoch 8 | Iter 4600/10359 | Loss: 0.210938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 410s
+  Epoch 8 | Iter 4700/10359 | Loss: 0.166016 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 402s
+  Epoch 8 | Iter 4800/10359 | Loss: 0.127930 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 395s
+  Epoch 8 | Iter 4900/10359 | Loss: 0.155273 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 388s
+  Epoch 8 | Iter 5000/10359 | Loss: 0.199219 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 381s
+  Epoch 8 | Iter 5100/10359 | Loss: 0.161133 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 374s
+  Epoch 8 | Iter 5200/10359 | Loss: 0.259766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 367s
+  Epoch 8 | Iter 5300/10359 | Loss: 0.139648 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 360s
+  Epoch 8 | Iter 5400/10359 | Loss: 0.127930 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 353s
+  Epoch 8 | Iter 5500/10359 | Loss: 0.187500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 345s
+  Epoch 8 | Iter 5600/10359 | Loss: 0.178711 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 338s
+  Epoch 8 | Iter 5700/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 331s
+  Epoch 8 | Iter 5800/10359 | Loss: 0.161133 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 324s
+  Epoch 8 | Iter 5900/10359 | Loss: 0.168945 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 317s
+  Epoch 8 | Iter 6000/10359 | Loss: 0.179688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 310s
+  Epoch 8 | Iter 6100/10359 | Loss: 0.199219 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 303s
+  Epoch 8 | Iter 6200/10359 | Loss: 0.158203 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 296s
+  Epoch 8 | Iter 6300/10359 | Loss: 0.177734 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 289s
+  Epoch 8 | Iter 6400/10359 | Loss: 0.211914 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 281s
+  Epoch 8 | Iter 6500/10359 | Loss: 0.186523 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 274s
+  Epoch 8 | Iter 6600/10359 | Loss: 0.163086 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 267s
+  Epoch 8 | Iter 6700/10359 | Loss: 0.175781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 260s
+  Epoch 8 | Iter 6800/10359 | Loss: 0.182617 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 253s
+  Epoch 8 | Iter 6900/10359 | Loss: 0.173828 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 246s
+  Epoch 8 | Iter 7000/10359 | Loss: 0.189453 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 239s
+  Epoch 8 | Iter 7100/10359 | Loss: 0.163086 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 232s
+  Epoch 8 | Iter 7200/10359 | Loss: 0.168945 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 225s
+  Epoch 8 | Iter 7300/10359 | Loss: 0.142578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 217s
+  Epoch 8 | Iter 7400/10359 | Loss: 0.146484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 210s
+  Epoch 8 | Iter 7500/10359 | Loss: 0.126953 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 203s
+  Epoch 8 | Iter 7600/10359 | Loss: 0.149414 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 196s
+  Epoch 8 | Iter 7700/10359 | Loss: 0.147461 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 189s
+  Epoch 8 | Iter 7800/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 182s
+  Epoch 8 | Iter 7900/10359 | Loss: 0.171875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 175s
+  Epoch 8 | Iter 8000/10359 | Loss: 0.114258 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 168s
+  Epoch 8 | Iter 8100/10359 | Loss: 0.146484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 161s
+  Epoch 8 | Iter 8200/10359 | Loss: 0.186523 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 153s
+  Epoch 8 | Iter 8300/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 146s
+  Epoch 8 | Iter 8400/10359 | Loss: 0.137695 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 139s
+  Epoch 8 | Iter 8500/10359 | Loss: 0.144531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 132s
+  Epoch 8 | Iter 8600/10359 | Loss: 0.168945 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 125s
+  Epoch 8 | Iter 8700/10359 | Loss: 0.146484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 118s
+  Epoch 8 | Iter 8800/10359 | Loss: 0.147461 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 111s
+  Epoch 8 | Iter 8900/10359 | Loss: 0.142578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 104s
+  Epoch 8 | Iter 9000/10359 | Loss: 0.152344 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 97s
+  Epoch 8 | Iter 9100/10359 | Loss: 0.177734 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 89s
+  Epoch 8 | Iter 9200/10359 | Loss: 0.184570 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 82s
+  Epoch 8 | Iter 9300/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 75s
+  Epoch 8 | Iter 9400/10359 | Loss: 0.172852 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 68s
+  Epoch 8 | Iter 9500/10359 | Loss: 0.209961 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 61s
+  Epoch 8 | Iter 9600/10359 | Loss: 0.142578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 8 | Iter 9700/10359 | Loss: 0.126953 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 8 | Iter 9800/10359 | Loss: 0.165039 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 8 | Iter 9900/10359 | Loss: 0.179688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 8 | Iter 10000/10359 | Loss: 0.140625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 26s
+  Epoch 8 | Iter 10100/10359 | Loss: 0.147461 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 18s
+  Epoch 8 | Iter 10200/10359 | Loss: 0.232422 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 8 | Iter 10300/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 8 Complete | Time: 736s
+    Train Loss (1st elem): 0.1730707
+    Train Loss (full vec): 0.1730707
+    Vali Loss:  0.3848727
+    Test Loss:  0.4697413
+    Timing: Data:0% Fwd:36% Bwd:59% Opt:5%
+
+  Test loss improved --> 0.4697413 (epoch 8). Saving test-best model...
+Validation loss decreased (0.390886 --> 0.384873).  Saving model ...
+    Current LR: 4.00e-05
+  Epoch 9 | Iter 100/10359 | Loss: 0.190430 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 734s
+  Epoch 9 | Iter 200/10359 | Loss: 0.204102 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 724s
+  Epoch 9 | Iter 300/10359 | Loss: 0.216797 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 716s
+  Epoch 9 | Iter 400/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 709s
+  Epoch 9 | Iter 500/10359 | Loss: 0.188477 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 701s
+  Epoch 9 | Iter 600/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 694s
+  Epoch 9 | Iter 700/10359 | Loss: 0.170898 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 687s
+  Epoch 9 | Iter 800/10359 | Loss: 0.207031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 680s
+  Epoch 9 | Iter 900/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 672s
+  Epoch 9 | Iter 1000/10359 | Loss: 0.172852 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 665s
+  Epoch 9 | Iter 1100/10359 | Loss: 0.205078 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 658s
+  Epoch 9 | Iter 1200/10359 | Loss: 0.175781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 651s
+  Epoch 9 | Iter 1300/10359 | Loss: 0.174805 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 644s
+  Epoch 9 | Iter 1400/10359 | Loss: 0.180664 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 637s
+  Epoch 9 | Iter 1500/10359 | Loss: 0.170898 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 630s
+  Epoch 9 | Iter 1600/10359 | Loss: 0.169922 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 623s
+  Epoch 9 | Iter 1700/10359 | Loss: 0.122559 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 615s
+  Epoch 9 | Iter 1800/10359 | Loss: 0.148438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 608s
+  Epoch 9 | Iter 1900/10359 | Loss: 0.122559 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 601s
+  Epoch 9 | Iter 2000/10359 | Loss: 0.179688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 594s
+  Epoch 9 | Iter 2100/10359 | Loss: 0.172852 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 587s
+  Epoch 9 | Iter 2200/10359 | Loss: 0.180664 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 580s
+  Epoch 9 | Iter 2300/10359 | Loss: 0.166992 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 573s
+  Epoch 9 | Iter 2400/10359 | Loss: 0.122070 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 566s
+  Epoch 9 | Iter 2500/10359 | Loss: 0.110352 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 559s
+  Epoch 9 | Iter 2600/10359 | Loss: 0.145508 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 551s
+  Epoch 9 | Iter 2700/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 544s
+  Epoch 9 | Iter 2800/10359 | Loss: 0.153320 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 537s
+  Epoch 9 | Iter 2900/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 530s
+  Epoch 9 | Iter 3000/10359 | Loss: 0.173828 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 523s
+  Epoch 9 | Iter 3100/10359 | Loss: 0.124023 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 516s
+  Epoch 9 | Iter 3200/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 509s
+  Epoch 9 | Iter 3300/10359 | Loss: 0.178711 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 502s
+  Epoch 9 | Iter 3400/10359 | Loss: 0.151367 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 495s
+  Epoch 9 | Iter 3500/10359 | Loss: 0.200195 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 487s
+  Epoch 9 | Iter 3600/10359 | Loss: 0.177734 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 480s
+  Epoch 9 | Iter 3700/10359 | Loss: 0.219727 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 473s
+  Epoch 9 | Iter 3800/10359 | Loss: 0.240234 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 466s
+  Epoch 9 | Iter 3900/10359 | Loss: 0.139648 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 459s
+  Epoch 9 | Iter 4000/10359 | Loss: 0.164062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 452s
+  Epoch 9 | Iter 4100/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 445s
+  Epoch 9 | Iter 4200/10359 | Loss: 0.167969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 438s
+  Epoch 9 | Iter 4300/10359 | Loss: 0.207031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 431s
+  Epoch 9 | Iter 4400/10359 | Loss: 0.144531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 424s
+  Epoch 9 | Iter 4500/10359 | Loss: 0.196289 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 416s
+  Epoch 9 | Iter 4600/10359 | Loss: 0.124512 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 409s
+  Epoch 9 | Iter 4700/10359 | Loss: 0.158203 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 402s
+  Epoch 9 | Iter 4800/10359 | Loss: 0.155273 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 395s
+  Epoch 9 | Iter 4900/10359 | Loss: 0.112793 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 388s
+  Epoch 9 | Iter 5000/10359 | Loss: 0.187500 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 381s
+  Epoch 9 | Iter 5100/10359 | Loss: 0.166016 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 374s
+  Epoch 9 | Iter 5200/10359 | Loss: 0.167969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 367s
+  Epoch 9 | Iter 5300/10359 | Loss: 0.195312 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 360s
+  Epoch 9 | Iter 5400/10359 | Loss: 0.189453 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 352s
+  Epoch 9 | Iter 5500/10359 | Loss: 0.168945 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 345s
+  Epoch 9 | Iter 5600/10359 | Loss: 0.132812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 338s
+  Epoch 9 | Iter 5700/10359 | Loss: 0.173828 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 331s
+  Epoch 9 | Iter 5800/10359 | Loss: 0.201172 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 324s
+  Epoch 9 | Iter 5900/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 317s
+  Epoch 9 | Iter 6000/10359 | Loss: 0.208008 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 310s
+  Epoch 9 | Iter 6100/10359 | Loss: 0.152344 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 303s
+  Epoch 9 | Iter 6200/10359 | Loss: 0.202148 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 296s
+  Epoch 9 | Iter 6300/10359 | Loss: 0.213867 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 289s
+  Epoch 9 | Iter 6400/10359 | Loss: 0.134766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 281s
+  Epoch 9 | Iter 6500/10359 | Loss: 0.169922 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 274s
+  Epoch 9 | Iter 6600/10359 | Loss: 0.185547 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 267s
+  Epoch 9 | Iter 6700/10359 | Loss: 0.207031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 260s
+  Epoch 9 | Iter 6800/10359 | Loss: 0.232422 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 253s
+  Epoch 9 | Iter 6900/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 246s
+  Epoch 9 | Iter 7000/10359 | Loss: 0.133789 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 239s
+  Epoch 9 | Iter 7100/10359 | Loss: 0.188477 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 232s
+  Epoch 9 | Iter 7200/10359 | Loss: 0.182617 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 225s
+  Epoch 9 | Iter 7300/10359 | Loss: 0.167969 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 217s
+  Epoch 9 | Iter 7400/10359 | Loss: 0.125977 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 210s
+  Epoch 9 | Iter 7500/10359 | Loss: 0.111328 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 203s
+  Epoch 9 | Iter 7600/10359 | Loss: 0.166992 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 196s
+  Epoch 9 | Iter 7700/10359 | Loss: 0.215820 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 189s
+  Epoch 9 | Iter 7800/10359 | Loss: 0.161133 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 182s
+  Epoch 9 | Iter 7900/10359 | Loss: 0.158203 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 175s
+  Epoch 9 | Iter 8000/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 168s
+  Epoch 9 | Iter 8100/10359 | Loss: 0.179688 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 161s
+  Epoch 9 | Iter 8200/10359 | Loss: 0.133789 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 153s
+  Epoch 9 | Iter 8300/10359 | Loss: 0.140625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 146s
+  Epoch 9 | Iter 8400/10359 | Loss: 0.107910 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 139s
+  Epoch 9 | Iter 8500/10359 | Loss: 0.130859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 132s
+  Epoch 9 | Iter 8600/10359 | Loss: 0.146484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 125s
+  Epoch 9 | Iter 8700/10359 | Loss: 0.121582 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 118s
+  Epoch 9 | Iter 8800/10359 | Loss: 0.205078 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 111s
+  Epoch 9 | Iter 8900/10359 | Loss: 0.190430 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 104s
+  Epoch 9 | Iter 9000/10359 | Loss: 0.210938 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 97s
+  Epoch 9 | Iter 9100/10359 | Loss: 0.146484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 90s
+  Epoch 9 | Iter 9200/10359 | Loss: 0.125977 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 82s
+  Epoch 9 | Iter 9300/10359 | Loss: 0.176758 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 75s
+  Epoch 9 | Iter 9400/10359 | Loss: 0.192383 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 68s
+  Epoch 9 | Iter 9500/10359 | Loss: 0.116699 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 61s
+  Epoch 9 | Iter 9600/10359 | Loss: 0.125977 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 9 | Iter 9700/10359 | Loss: 0.161133 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 9 | Iter 9800/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 9 | Iter 9900/10359 | Loss: 0.183594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 9 | Iter 10000/10359 | Loss: 0.112793 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 26s
+  Epoch 9 | Iter 10100/10359 | Loss: 0.185547 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 18s
+  Epoch 9 | Iter 10200/10359 | Loss: 0.140625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 9 | Iter 10300/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 9 Complete | Time: 736s
+    Train Loss (1st elem): 0.1601490
+    Train Loss (full vec): 0.1601490
+    Vali Loss:  0.3754905
+    Test Loss:  0.4777029
+    Timing: Data:0% Fwd:36% Bwd:59% Opt:5%
+
+Validation loss decreased (0.384873 --> 0.375490).  Saving model ...
+    Current LR: 4.00e-05
+  Epoch 10 | Iter 100/10359 | Loss: 0.097168 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 732s
+  Epoch 10 | Iter 200/10359 | Loss: 0.132812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 724s
+  Epoch 10 | Iter 300/10359 | Loss: 0.113770 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 716s
+  Epoch 10 | Iter 400/10359 | Loss: 0.160156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 708s
+  Epoch 10 | Iter 500/10359 | Loss: 0.122559 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 701s
+  Epoch 10 | Iter 600/10359 | Loss: 0.122559 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 694s
+  Epoch 10 | Iter 700/10359 | Loss: 0.144531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 687s
+  Epoch 10 | Iter 800/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 680s
+  Epoch 10 | Iter 900/10359 | Loss: 0.132812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 673s
+  Epoch 10 | Iter 1000/10359 | Loss: 0.121094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 666s
+  Epoch 10 | Iter 1100/10359 | Loss: 0.163086 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 658s
+  Epoch 10 | Iter 1200/10359 | Loss: 0.171875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 651s
+  Epoch 10 | Iter 1300/10359 | Loss: 0.142578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 644s
+  Epoch 10 | Iter 1400/10359 | Loss: 0.163086 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 637s
+  Epoch 10 | Iter 1500/10359 | Loss: 0.206055 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 630s
+  Epoch 10 | Iter 1600/10359 | Loss: 0.122070 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 623s
+  Epoch 10 | Iter 1700/10359 | Loss: 0.155273 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 616s
+  Epoch 10 | Iter 1800/10359 | Loss: 0.130859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 609s
+  Epoch 10 | Iter 1900/10359 | Loss: 0.129883 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 602s
+  Epoch 10 | Iter 2000/10359 | Loss: 0.149414 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 595s
+  Epoch 10 | Iter 2100/10359 | Loss: 0.180664 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 588s
+  Epoch 10 | Iter 2200/10359 | Loss: 0.181641 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 581s
+  Epoch 10 | Iter 2300/10359 | Loss: 0.198242 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 573s
+  Epoch 10 | Iter 2400/10359 | Loss: 0.127930 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 566s
+  Epoch 10 | Iter 2500/10359 | Loss: 0.166992 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 559s
+  Epoch 10 | Iter 2600/10359 | Loss: 0.157227 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 552s
+  Epoch 10 | Iter 2700/10359 | Loss: 0.140625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 545s
+  Epoch 10 | Iter 2800/10359 | Loss: 0.152344 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 538s
+  Epoch 10 | Iter 2900/10359 | Loss: 0.134766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 531s
+  Epoch 10 | Iter 3000/10359 | Loss: 0.185547 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 524s
+  Epoch 10 | Iter 3100/10359 | Loss: 0.149414 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 516s
+  Epoch 10 | Iter 3200/10359 | Loss: 0.130859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 509s
+  Epoch 10 | Iter 3300/10359 | Loss: 0.152344 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 502s
+  Epoch 10 | Iter 3400/10359 | Loss: 0.157227 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 495s
+  Epoch 10 | Iter 3500/10359 | Loss: 0.162109 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 488s
+  Epoch 10 | Iter 3600/10359 | Loss: 0.158203 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 481s
+  Epoch 10 | Iter 3700/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 474s
+  Epoch 10 | Iter 3800/10359 | Loss: 0.142578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 467s
+  Epoch 10 | Iter 3900/10359 | Loss: 0.139648 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 459s
+  Epoch 10 | Iter 4000/10359 | Loss: 0.122559 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 452s
+  Epoch 10 | Iter 4100/10359 | Loss: 0.131836 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 445s
+  Epoch 10 | Iter 4200/10359 | Loss: 0.184570 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 440s
+  Epoch 10 | Iter 4300/10359 | Loss: 0.151367 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 436s
+  Epoch 10 | Iter 4400/10359 | Loss: 0.175781 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 431s
+  Epoch 10 | Iter 4500/10359 | Loss: 0.153320 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 423s
+  Epoch 10 | Iter 4600/10359 | Loss: 0.110840 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 416s
+  Epoch 10 | Iter 4700/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 409s
+  Epoch 10 | Iter 4800/10359 | Loss: 0.194336 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 401s
+  Epoch 10 | Iter 4900/10359 | Loss: 0.120117 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 394s
+  Epoch 10 | Iter 5000/10359 | Loss: 0.188477 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 387s
+  Epoch 10 | Iter 5100/10359 | Loss: 0.159180 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 379s
+  Epoch 10 | Iter 5200/10359 | Loss: 0.230469 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 372s
+  Epoch 10 | Iter 5300/10359 | Loss: 0.165039 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 365s
+  Epoch 10 | Iter 5400/10359 | Loss: 0.147461 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 357s
+  Epoch 10 | Iter 5500/10359 | Loss: 0.114258 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 350s
+  Epoch 10 | Iter 5600/10359 | Loss: 0.134766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 343s
+  Epoch 10 | Iter 5700/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 335s
+  Epoch 10 | Iter 5800/10359 | Loss: 0.192383 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 328s
+  Epoch 10 | Iter 5900/10359 | Loss: 0.112793 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 321s
+  Epoch 10 | Iter 6000/10359 | Loss: 0.156250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 314s
+  Epoch 10 | Iter 6100/10359 | Loss: 0.123047 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 306s
+  Epoch 10 | Iter 6200/10359 | Loss: 0.178711 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 299s
+  Epoch 10 | Iter 6300/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 292s
+  Epoch 10 | Iter 6400/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 285s
+  Epoch 10 | Iter 6500/10359 | Loss: 0.123047 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 277s
+  Epoch 10 | Iter 6600/10359 | Loss: 0.114746 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 270s
+  Epoch 10 | Iter 6700/10359 | Loss: 0.103027 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 263s
+  Epoch 10 | Iter 6800/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 256s
+  Epoch 10 | Iter 6900/10359 | Loss: 0.166016 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 248s
+  Epoch 10 | Iter 7000/10359 | Loss: 0.180664 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 241s
+  Epoch 10 | Iter 7100/10359 | Loss: 0.186523 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 234s
+  Epoch 10 | Iter 7200/10359 | Loss: 0.136719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 227s
+  Epoch 10 | Iter 7300/10359 | Loss: 0.110840 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 220s
+  Epoch 10 | Iter 7400/10359 | Loss: 0.165039 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 212s
+  Epoch 10 | Iter 7500/10359 | Loss: 0.129883 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 205s
+  Epoch 10 | Iter 7600/10359 | Loss: 0.131836 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 198s
+  Epoch 10 | Iter 7700/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 191s
+  Epoch 10 | Iter 7800/10359 | Loss: 0.153320 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 184s
+  Epoch 10 | Iter 7900/10359 | Loss: 0.199219 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 176s
+  Epoch 10 | Iter 8000/10359 | Loss: 0.153320 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 169s
+  Epoch 10 | Iter 8100/10359 | Loss: 0.122070 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 162s
+  Epoch 10 | Iter 8200/10359 | Loss: 0.115723 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 155s
+  Epoch 10 | Iter 8300/10359 | Loss: 0.178711 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 148s
+  Epoch 10 | Iter 8400/10359 | Loss: 0.148438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 140s
+  Epoch 10 | Iter 8500/10359 | Loss: 0.129883 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 133s
+  Epoch 10 | Iter 8600/10359 | Loss: 0.129883 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 126s
+  Epoch 10 | Iter 8700/10359 | Loss: 0.197266 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 119s
+  Epoch 10 | Iter 8800/10359 | Loss: 0.110352 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 112s
+  Epoch 10 | Iter 8900/10359 | Loss: 0.148438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 105s
+  Epoch 10 | Iter 9000/10359 | Loss: 0.119141 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 97s
+  Epoch 10 | Iter 9100/10359 | Loss: 0.146484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 90s
+  Epoch 10 | Iter 9200/10359 | Loss: 0.174805 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 83s
+  Epoch 10 | Iter 9300/10359 | Loss: 0.131836 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 76s
+  Epoch 10 | Iter 9400/10359 | Loss: 0.146484 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 69s
+  Epoch 10 | Iter 9500/10359 | Loss: 0.107422 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 62s
+  Epoch 10 | Iter 9600/10359 | Loss: 0.163086 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 10 | Iter 9700/10359 | Loss: 0.172852 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 10 | Iter 9800/10359 | Loss: 0.156250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 10 | Iter 9900/10359 | Loss: 0.159180 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 10 | Iter 10000/10359 | Loss: 0.102051 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 26s
+  Epoch 10 | Iter 10100/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 19s
+  Epoch 10 | Iter 10200/10359 | Loss: 0.116699 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 10 | Iter 10300/10359 | Loss: 0.133789 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 10 Complete | Time: 742s
+    Train Loss (1st elem): 0.1498211
+    Train Loss (full vec): 0.1498211
+    Vali Loss:  0.3923255
+    Test Loss:  0.4994177
+    Timing: Data:0% Fwd:35% Bwd:59% Opt:5%
+
+EarlyStopping counter: 1 out of 5
+    Current LR: 4.00e-05
+  Epoch 11 | Iter 100/10359 | Loss: 0.198242 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 733s
+  Epoch 11 | Iter 200/10359 | Loss: 0.185547 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 723s
+  Epoch 11 | Iter 300/10359 | Loss: 0.148438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 715s
+  Epoch 11 | Iter 400/10359 | Loss: 0.125977 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 708s
+  Epoch 11 | Iter 500/10359 | Loss: 0.168945 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 700s
+  Epoch 11 | Iter 600/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 693s
+  Epoch 11 | Iter 700/10359 | Loss: 0.125977 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 686s
+  Epoch 11 | Iter 800/10359 | Loss: 0.152344 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 679s
+  Epoch 11 | Iter 900/10359 | Loss: 0.125977 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 672s
+  Epoch 11 | Iter 1000/10359 | Loss: 0.151367 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 665s
+  Epoch 11 | Iter 1100/10359 | Loss: 0.130859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 658s
+  Epoch 11 | Iter 1200/10359 | Loss: 0.094727 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 651s
+  Epoch 11 | Iter 1300/10359 | Loss: 0.184570 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 643s
+  Epoch 11 | Iter 1400/10359 | Loss: 0.136719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 636s
+  Epoch 11 | Iter 1500/10359 | Loss: 0.137695 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 629s
+  Epoch 11 | Iter 1600/10359 | Loss: 0.136719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 622s
+  Epoch 11 | Iter 1700/10359 | Loss: 0.164062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 615s
+  Epoch 11 | Iter 1800/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 608s
+  Epoch 11 | Iter 1900/10359 | Loss: 0.159180 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 601s
+  Epoch 11 | Iter 2000/10359 | Loss: 0.113770 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 594s
+  Epoch 11 | Iter 2100/10359 | Loss: 0.136719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 587s
+  Epoch 11 | Iter 2200/10359 | Loss: 0.201172 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 579s
+  Epoch 11 | Iter 2300/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 572s
+  Epoch 11 | Iter 2400/10359 | Loss: 0.130859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 565s
+  Epoch 11 | Iter 2500/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 558s
+  Epoch 11 | Iter 2600/10359 | Loss: 0.116211 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 551s
+  Epoch 11 | Iter 2700/10359 | Loss: 0.137695 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 544s
+  Epoch 11 | Iter 2800/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 537s
+  Epoch 11 | Iter 2900/10359 | Loss: 0.120605 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 530s
+  Epoch 11 | Iter 3000/10359 | Loss: 0.164062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 523s
+  Epoch 11 | Iter 3100/10359 | Loss: 0.196289 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 516s
+  Epoch 11 | Iter 3200/10359 | Loss: 0.123535 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 509s
+  Epoch 11 | Iter 3300/10359 | Loss: 0.124023 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 502s
+  Epoch 11 | Iter 3400/10359 | Loss: 0.129883 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 495s
+  Epoch 11 | Iter 3500/10359 | Loss: 0.145508 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 487s
+  Epoch 11 | Iter 3600/10359 | Loss: 0.222656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 480s
+  Epoch 11 | Iter 3700/10359 | Loss: 0.114746 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 473s
+  Epoch 11 | Iter 3800/10359 | Loss: 0.183594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 466s
+  Epoch 11 | Iter 3900/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 459s
+  Epoch 11 | Iter 4000/10359 | Loss: 0.134766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 452s
+  Epoch 11 | Iter 4100/10359 | Loss: 0.127930 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 445s
+  Epoch 11 | Iter 4200/10359 | Loss: 0.118164 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 438s
+  Epoch 11 | Iter 4300/10359 | Loss: 0.166992 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 430s
+  Epoch 11 | Iter 4400/10359 | Loss: 0.115723 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 423s
+  Epoch 11 | Iter 4500/10359 | Loss: 0.160156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 416s
+  Epoch 11 | Iter 4600/10359 | Loss: 0.184570 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 409s
+  Epoch 11 | Iter 4700/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 402s
+  Epoch 11 | Iter 4800/10359 | Loss: 0.207031 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 395s
+  Epoch 11 | Iter 4900/10359 | Loss: 0.171875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 388s
+  Epoch 11 | Iter 5000/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 381s
+  Epoch 11 | Iter 5100/10359 | Loss: 0.117188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 373s
+  Epoch 11 | Iter 5200/10359 | Loss: 0.148438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 366s
+  Epoch 11 | Iter 5300/10359 | Loss: 0.166016 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 359s
+  Epoch 11 | Iter 5400/10359 | Loss: 0.147461 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 352s
+  Epoch 11 | Iter 5500/10359 | Loss: 0.116211 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 345s
+  Epoch 11 | Iter 5600/10359 | Loss: 0.171875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 338s
+  Epoch 11 | Iter 5700/10359 | Loss: 0.119141 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 331s
+  Epoch 11 | Iter 5800/10359 | Loss: 0.142578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 324s
+  Epoch 11 | Iter 5900/10359 | Loss: 0.164062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 317s
+  Epoch 11 | Iter 6000/10359 | Loss: 0.147461 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 310s
+  Epoch 11 | Iter 6100/10359 | Loss: 0.140625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 303s
+  Epoch 11 | Iter 6200/10359 | Loss: 0.139648 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 296s
+  Epoch 11 | Iter 6300/10359 | Loss: 0.153320 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 288s
+  Epoch 11 | Iter 6400/10359 | Loss: 0.110840 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 281s
+  Epoch 11 | Iter 6500/10359 | Loss: 0.142578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 274s
+  Epoch 11 | Iter 6600/10359 | Loss: 0.113770 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 267s
+  Epoch 11 | Iter 6700/10359 | Loss: 0.153320 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 260s
+  Epoch 11 | Iter 6800/10359 | Loss: 0.123535 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 253s
+  Epoch 11 | Iter 6900/10359 | Loss: 0.121582 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 246s
+  Epoch 11 | Iter 7000/10359 | Loss: 0.144531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 239s
+  Epoch 11 | Iter 7100/10359 | Loss: 0.129883 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 232s
+  Epoch 11 | Iter 7200/10359 | Loss: 0.218750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 224s
+  Epoch 11 | Iter 7300/10359 | Loss: 0.144531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 217s
+  Epoch 11 | Iter 7400/10359 | Loss: 0.119141 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 210s
+  Epoch 11 | Iter 7500/10359 | Loss: 0.130859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 203s
+  Epoch 11 | Iter 7600/10359 | Loss: 0.127930 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 196s
+  Epoch 11 | Iter 7700/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 189s
+  Epoch 11 | Iter 7800/10359 | Loss: 0.183594 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 182s
+  Epoch 11 | Iter 7900/10359 | Loss: 0.188477 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 175s
+  Epoch 11 | Iter 8000/10359 | Loss: 0.126953 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 168s
+  Epoch 11 | Iter 8100/10359 | Loss: 0.145508 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 160s
+  Epoch 11 | Iter 8200/10359 | Loss: 0.157227 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 153s
+  Epoch 11 | Iter 8300/10359 | Loss: 0.158203 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 146s
+  Epoch 11 | Iter 8400/10359 | Loss: 0.157227 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 139s
+  Epoch 11 | Iter 8500/10359 | Loss: 0.153320 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 132s
+  Epoch 11 | Iter 8600/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 125s
+  Epoch 11 | Iter 8700/10359 | Loss: 0.123535 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 118s
+  Epoch 11 | Iter 8800/10359 | Loss: 0.136719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 111s
+  Epoch 11 | Iter 8900/10359 | Loss: 0.172852 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 104s
+  Epoch 11 | Iter 9000/10359 | Loss: 0.174805 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 97s
+  Epoch 11 | Iter 9100/10359 | Loss: 0.133789 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 89s
+  Epoch 11 | Iter 9200/10359 | Loss: 0.171875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 82s
+  Epoch 11 | Iter 9300/10359 | Loss: 0.139648 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 75s
+  Epoch 11 | Iter 9400/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 68s
+  Epoch 11 | Iter 9500/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 61s
+  Epoch 11 | Iter 9600/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 11 | Iter 9700/10359 | Loss: 0.131836 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 11 | Iter 9800/10359 | Loss: 0.121582 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 11 | Iter 9900/10359 | Loss: 0.158203 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 11 | Iter 10000/10359 | Loss: 0.156250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 25s
+  Epoch 11 | Iter 10100/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 18s
+  Epoch 11 | Iter 10200/10359 | Loss: 0.158203 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 11 | Iter 10300/10359 | Loss: 0.185547 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 11 Complete | Time: 736s
+    Train Loss (1st elem): 0.1411110
+    Train Loss (full vec): 0.1411110
+    Vali Loss:  0.3986545
+    Test Loss:  0.4938326
+    Timing: Data:0% Fwd:35% Bwd:59% Opt:5%
+
+EarlyStopping counter: 2 out of 5
+    Current LR: 4.00e-05
+  Epoch 12 | Iter 100/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 732s
+  Epoch 12 | Iter 200/10359 | Loss: 0.112305 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 722s
+  Epoch 12 | Iter 300/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 714s
+  Epoch 12 | Iter 400/10359 | Loss: 0.160156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 708s
+  Epoch 12 | Iter 500/10359 | Loss: 0.136719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 701s
+  Epoch 12 | Iter 600/10359 | Loss: 0.156250 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 694s
+  Epoch 12 | Iter 700/10359 | Loss: 0.142578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 687s
+  Epoch 12 | Iter 800/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 680s
+  Epoch 12 | Iter 900/10359 | Loss: 0.114258 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 672s
+  Epoch 12 | Iter 1000/10359 | Loss: 0.147461 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 665s
+  Epoch 12 | Iter 1100/10359 | Loss: 0.153320 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 658s
+  Epoch 12 | Iter 1200/10359 | Loss: 0.097656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 651s
+  Epoch 12 | Iter 1300/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 644s
+  Epoch 12 | Iter 1400/10359 | Loss: 0.127930 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 637s
+  Epoch 12 | Iter 1500/10359 | Loss: 0.117188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 630s
+  Epoch 12 | Iter 1600/10359 | Loss: 0.169922 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 622s
+  Epoch 12 | Iter 1700/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 615s
+  Epoch 12 | Iter 1800/10359 | Loss: 0.144531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 608s
+  Epoch 12 | Iter 1900/10359 | Loss: 0.196289 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 601s
+  Epoch 12 | Iter 2000/10359 | Loss: 0.163086 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 594s
+  Epoch 12 | Iter 2100/10359 | Loss: 0.141602 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 587s
+  Epoch 12 | Iter 2200/10359 | Loss: 0.104492 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 580s
+  Epoch 12 | Iter 2300/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 573s
+  Epoch 12 | Iter 2400/10359 | Loss: 0.161133 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 566s
+  Epoch 12 | Iter 2500/10359 | Loss: 0.115723 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 558s
+  Epoch 12 | Iter 2600/10359 | Loss: 0.115723 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 551s
+  Epoch 12 | Iter 2700/10359 | Loss: 0.119629 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 544s
+  Epoch 12 | Iter 2800/10359 | Loss: 0.129883 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 537s
+  Epoch 12 | Iter 2900/10359 | Loss: 0.101074 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 530s
+  Epoch 12 | Iter 3000/10359 | Loss: 0.132812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 523s
+  Epoch 12 | Iter 3100/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 516s
+  Epoch 12 | Iter 3200/10359 | Loss: 0.164062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 509s
+  Epoch 12 | Iter 3300/10359 | Loss: 0.147461 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 502s
+  Epoch 12 | Iter 3400/10359 | Loss: 0.112793 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 495s
+  Epoch 12 | Iter 3500/10359 | Loss: 0.125000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 488s
+  Epoch 12 | Iter 3600/10359 | Loss: 0.171875 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 480s
+  Epoch 12 | Iter 3700/10359 | Loss: 0.101074 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 473s
+  Epoch 12 | Iter 3800/10359 | Loss: 0.122559 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 466s
+  Epoch 12 | Iter 3900/10359 | Loss: 0.125977 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 459s
+  Epoch 12 | Iter 4000/10359 | Loss: 0.122559 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 452s
+  Epoch 12 | Iter 4100/10359 | Loss: 0.145508 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 445s
+  Epoch 12 | Iter 4200/10359 | Loss: 0.134766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 438s
+  Epoch 12 | Iter 4300/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 431s
+  Epoch 12 | Iter 4400/10359 | Loss: 0.119141 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 424s
+  Epoch 12 | Iter 4500/10359 | Loss: 0.104980 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 416s
+  Epoch 12 | Iter 4600/10359 | Loss: 0.154297 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 409s
+  Epoch 12 | Iter 4700/10359 | Loss: 0.120605 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 402s
+  Epoch 12 | Iter 4800/10359 | Loss: 0.118652 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 395s
+  Epoch 12 | Iter 4900/10359 | Loss: 0.154297 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 388s
+  Epoch 12 | Iter 5000/10359 | Loss: 0.121094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 381s
+  Epoch 12 | Iter 5100/10359 | Loss: 0.125977 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 374s
+  Epoch 12 | Iter 5200/10359 | Loss: 0.127930 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 367s
+  Epoch 12 | Iter 5300/10359 | Loss: 0.136719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 359s
+  Epoch 12 | Iter 5400/10359 | Loss: 0.096680 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 352s
+  Epoch 12 | Iter 5500/10359 | Loss: 0.102539 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 345s
+  Epoch 12 | Iter 5600/10359 | Loss: 0.140625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 338s
+  Epoch 12 | Iter 5700/10359 | Loss: 0.127930 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 331s
+  Epoch 12 | Iter 5800/10359 | Loss: 0.137695 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 324s
+  Epoch 12 | Iter 5900/10359 | Loss: 0.099121 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 317s
+  Epoch 12 | Iter 6000/10359 | Loss: 0.140625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 310s
+  Epoch 12 | Iter 6100/10359 | Loss: 0.161133 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 303s
+  Epoch 12 | Iter 6200/10359 | Loss: 0.104004 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 295s
+  Epoch 12 | Iter 6300/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 288s
+  Epoch 12 | Iter 6400/10359 | Loss: 0.164062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 281s
+  Epoch 12 | Iter 6500/10359 | Loss: 0.159180 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 274s
+  Epoch 12 | Iter 6600/10359 | Loss: 0.124512 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 267s
+  Epoch 12 | Iter 6700/10359 | Loss: 0.144531 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 260s
+  Epoch 12 | Iter 6800/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 253s
+  Epoch 12 | Iter 6900/10359 | Loss: 0.102051 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 246s
+  Epoch 12 | Iter 7000/10359 | Loss: 0.119629 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 239s
+  Epoch 12 | Iter 7100/10359 | Loss: 0.114746 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 232s
+  Epoch 12 | Iter 7200/10359 | Loss: 0.164062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 224s
+  Epoch 12 | Iter 7300/10359 | Loss: 0.155273 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 217s
+  Epoch 12 | Iter 7400/10359 | Loss: 0.119629 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 210s
+  Epoch 12 | Iter 7500/10359 | Loss: 0.120605 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 203s
+  Epoch 12 | Iter 7600/10359 | Loss: 0.129883 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 197s
+  Epoch 12 | Iter 7700/10359 | Loss: 0.110840 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 189s
+  Epoch 12 | Iter 7800/10359 | Loss: 0.133789 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 182s
+  Epoch 12 | Iter 7900/10359 | Loss: 0.133789 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 175s
+  Epoch 12 | Iter 8000/10359 | Loss: 0.148438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 168s
+  Epoch 12 | Iter 8100/10359 | Loss: 0.165039 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 161s
+  Epoch 12 | Iter 8200/10359 | Loss: 0.119629 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 154s
+  Epoch 12 | Iter 8300/10359 | Loss: 0.100098 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 147s
+  Epoch 12 | Iter 8400/10359 | Loss: 0.121582 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 140s
+  Epoch 12 | Iter 8500/10359 | Loss: 0.148438 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 132s
+  Epoch 12 | Iter 8600/10359 | Loss: 0.116699 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 125s
+  Epoch 12 | Iter 8700/10359 | Loss: 0.131836 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 118s
+  Epoch 12 | Iter 8800/10359 | Loss: 0.155273 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 111s
+  Epoch 12 | Iter 8900/10359 | Loss: 0.124512 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 104s
+  Epoch 12 | Iter 9000/10359 | Loss: 0.119629 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 97s
+  Epoch 12 | Iter 9100/10359 | Loss: 0.110352 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 90s
+  Epoch 12 | Iter 9200/10359 | Loss: 0.160156 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 83s
+  Epoch 12 | Iter 9300/10359 | Loss: 0.182617 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 75s
+  Epoch 12 | Iter 9400/10359 | Loss: 0.125977 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 68s
+  Epoch 12 | Iter 9500/10359 | Loss: 0.133789 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 61s
+  Epoch 12 | Iter 9600/10359 | Loss: 0.127930 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 12 | Iter 9700/10359 | Loss: 0.173828 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 12 | Iter 9800/10359 | Loss: 0.137695 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 12 | Iter 9900/10359 | Loss: 0.122070 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 12 | Iter 10000/10359 | Loss: 0.125977 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 26s
+  Epoch 12 | Iter 10100/10359 | Loss: 0.109375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 18s
+  Epoch 12 | Iter 10200/10359 | Loss: 0.149414 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 12 | Iter 10300/10359 | Loss: 0.174805 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 12 Complete | Time: 737s
+    Train Loss (1st elem): 0.1338503
+    Train Loss (full vec): 0.1338503
+    Vali Loss:  0.4011883
+    Test Loss:  0.5157238
+    Timing: Data:0% Fwd:35% Bwd:59% Opt:5%
+
+EarlyStopping counter: 3 out of 5
+    Current LR: 4.00e-05
+  Epoch 13 | Iter 100/10359 | Loss: 0.149414 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 733s
+  Epoch 13 | Iter 200/10359 | Loss: 0.105469 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 723s
+  Epoch 13 | Iter 300/10359 | Loss: 0.114746 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 717s
+  Epoch 13 | Iter 400/10359 | Loss: 0.124023 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 709s
+  Epoch 13 | Iter 500/10359 | Loss: 0.126953 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 701s
+  Epoch 13 | Iter 600/10359 | Loss: 0.110352 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 694s
+  Epoch 13 | Iter 700/10359 | Loss: 0.137695 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 686s
+  Epoch 13 | Iter 800/10359 | Loss: 0.098145 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 679s
+  Epoch 13 | Iter 900/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 672s
+  Epoch 13 | Iter 1000/10359 | Loss: 0.112305 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 664s
+  Epoch 13 | Iter 1100/10359 | Loss: 0.104492 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 657s
+  Epoch 13 | Iter 1200/10359 | Loss: 0.108398 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 650s
+  Epoch 13 | Iter 1300/10359 | Loss: 0.181641 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 643s
+  Epoch 13 | Iter 1400/10359 | Loss: 0.097656 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 636s
+  Epoch 13 | Iter 1500/10359 | Loss: 0.163086 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 629s
+  Epoch 13 | Iter 1600/10359 | Loss: 0.112793 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 621s
+  Epoch 13 | Iter 1700/10359 | Loss: 0.093750 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 614s
+  Epoch 13 | Iter 1800/10359 | Loss: 0.113281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 607s
+  Epoch 13 | Iter 1900/10359 | Loss: 0.159180 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 600s
+  Epoch 13 | Iter 2000/10359 | Loss: 0.110352 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 593s
+  Epoch 13 | Iter 2100/10359 | Loss: 0.127930 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 586s
+  Epoch 13 | Iter 2200/10359 | Loss: 0.166016 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 579s
+  Epoch 13 | Iter 2300/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 571s
+  Epoch 13 | Iter 2400/10359 | Loss: 0.159180 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 564s
+  Epoch 13 | Iter 2500/10359 | Loss: 0.134766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 557s
+  Epoch 13 | Iter 2600/10359 | Loss: 0.142578 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 550s
+  Epoch 13 | Iter 2700/10359 | Loss: 0.129883 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 543s
+  Epoch 13 | Iter 2800/10359 | Loss: 0.132812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 536s
+  Epoch 13 | Iter 2900/10359 | Loss: 0.123047 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 529s
+  Epoch 13 | Iter 3000/10359 | Loss: 0.165039 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 522s
+  Epoch 13 | Iter 3100/10359 | Loss: 0.102051 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 515s
+  Epoch 13 | Iter 3200/10359 | Loss: 0.116211 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 508s
+  Epoch 13 | Iter 3300/10359 | Loss: 0.163086 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 501s
+  Epoch 13 | Iter 3400/10359 | Loss: 0.124512 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 493s
+  Epoch 13 | Iter 3500/10359 | Loss: 0.137695 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 486s
+  Epoch 13 | Iter 3600/10359 | Loss: 0.120605 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 479s
+  Epoch 13 | Iter 3700/10359 | Loss: 0.123047 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 472s
+  Epoch 13 | Iter 3800/10359 | Loss: 0.130859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 465s
+  Epoch 13 | Iter 3900/10359 | Loss: 0.125977 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 458s
+  Epoch 13 | Iter 4000/10359 | Loss: 0.153320 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 451s
+  Epoch 13 | Iter 4100/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 444s
+  Epoch 13 | Iter 4200/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 437s
+  Epoch 13 | Iter 4300/10359 | Loss: 0.118652 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 430s
+  Epoch 13 | Iter 4400/10359 | Loss: 0.113281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 422s
+  Epoch 13 | Iter 4500/10359 | Loss: 0.152344 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 415s
+  Epoch 13 | Iter 4600/10359 | Loss: 0.155273 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 408s
+  Epoch 13 | Iter 4700/10359 | Loss: 0.140625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 401s
+  Epoch 13 | Iter 4800/10359 | Loss: 0.121094 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 394s
+  Epoch 13 | Iter 4900/10359 | Loss: 0.136719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 387s
+  Epoch 13 | Iter 5000/10359 | Loss: 0.140625 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 380s
+  Epoch 13 | Iter 5100/10359 | Loss: 0.139648 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 373s
+  Epoch 13 | Iter 5200/10359 | Loss: 0.125000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 366s
+  Epoch 13 | Iter 5300/10359 | Loss: 0.124023 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 359s
+  Epoch 13 | Iter 5400/10359 | Loss: 0.136719 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 352s
+  Epoch 13 | Iter 5500/10359 | Loss: 0.143555 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 345s
+  Epoch 13 | Iter 5600/10359 | Loss: 0.131836 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 337s
+  Epoch 13 | Iter 5700/10359 | Loss: 0.108398 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 330s
+  Epoch 13 | Iter 5800/10359 | Loss: 0.117188 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 323s
+  Epoch 13 | Iter 5900/10359 | Loss: 0.104980 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 316s
+  Epoch 13 | Iter 6000/10359 | Loss: 0.113281 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 309s
+  Epoch 13 | Iter 6100/10359 | Loss: 0.112305 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 302s
+  Epoch 13 | Iter 6200/10359 | Loss: 0.135742 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 295s
+  Epoch 13 | Iter 6300/10359 | Loss: 0.109863 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 288s
+  Epoch 13 | Iter 6400/10359 | Loss: 0.111816 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 281s
+  Epoch 13 | Iter 6500/10359 | Loss: 0.097168 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 274s
+  Epoch 13 | Iter 6600/10359 | Loss: 0.119629 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 266s
+  Epoch 13 | Iter 6700/10359 | Loss: 0.130859 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 259s
+  Epoch 13 | Iter 6800/10359 | Loss: 0.118164 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 252s
+  Epoch 13 | Iter 6900/10359 | Loss: 0.170898 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 245s
+  Epoch 13 | Iter 7000/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 238s
+  Epoch 13 | Iter 7100/10359 | Loss: 0.154297 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 231s
+  Epoch 13 | Iter 7200/10359 | Loss: 0.122559 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 224s
+  Epoch 13 | Iter 7300/10359 | Loss: 0.164062 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 217s
+  Epoch 13 | Iter 7400/10359 | Loss: 0.125000 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 210s
+  Epoch 13 | Iter 7500/10359 | Loss: 0.114258 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 203s
+  Epoch 13 | Iter 7600/10359 | Loss: 0.125977 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 196s
+  Epoch 13 | Iter 7700/10359 | Loss: 0.119629 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 188s
+  Epoch 13 | Iter 7800/10359 | Loss: 0.109375 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 181s
+  Epoch 13 | Iter 7900/10359 | Loss: 0.116699 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 174s
+  Epoch 13 | Iter 8000/10359 | Loss: 0.199219 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 167s
+  Epoch 13 | Iter 8100/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 160s
+  Epoch 13 | Iter 8200/10359 | Loss: 0.105957 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 153s
+  Epoch 13 | Iter 8300/10359 | Loss: 0.131836 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 146s
+  Epoch 13 | Iter 8400/10359 | Loss: 0.134766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 139s
+  Epoch 13 | Iter 8500/10359 | Loss: 0.111328 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 132s
+  Epoch 13 | Iter 8600/10359 | Loss: 0.112793 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 125s
+  Epoch 13 | Iter 8700/10359 | Loss: 0.153320 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 118s
+  Epoch 13 | Iter 8800/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 111s
+  Epoch 13 | Iter 8900/10359 | Loss: 0.120605 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 103s
+  Epoch 13 | Iter 9000/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 96s
+  Epoch 13 | Iter 9100/10359 | Loss: 0.108398 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 89s
+  Epoch 13 | Iter 9200/10359 | Loss: 0.108887 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 82s
+  Epoch 13 | Iter 9300/10359 | Loss: 0.150391 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 75s
+  Epoch 13 | Iter 9400/10359 | Loss: 0.134766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 68s
+  Epoch 13 | Iter 9500/10359 | Loss: 0.132812 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 61s
+  Epoch 13 | Iter 9600/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 13 | Iter 9700/10359 | Loss: 0.087891 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 13 | Iter 9800/10359 | Loss: 0.134766 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 13 | Iter 9900/10359 | Loss: 0.128906 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 13 | Iter 10000/10359 | Loss: 0.133789 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 25s
+  Epoch 13 | Iter 10100/10359 | Loss: 0.107422 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 18s
+  Epoch 13 | Iter 10200/10359 | Loss: 0.138672 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 13 | Iter 10300/10359 | Loss: 0.124023 | LR: 4.00e-05 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 13 Complete | Time: 734s
+    Train Loss (1st elem): 0.1278040
+    Train Loss (full vec): 0.1278040
+    Vali Loss:  0.4056871
+    Test Loss:  0.5213656
+    Timing: Data:0% Fwd:35% Bwd:59% Opt:5%
+
+EarlyStopping counter: 4 out of 5
+    ReduceLROnPlateau: LR reduced 4.00e-05 → 8.00e-06
+  Epoch 14 | Iter 100/10359 | Loss: 0.166992 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 733s
+  Epoch 14 | Iter 200/10359 | Loss: 0.135742 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 723s
+  Epoch 14 | Iter 300/10359 | Loss: 0.094727 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 716s
+  Epoch 14 | Iter 400/10359 | Loss: 0.111328 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 709s
+  Epoch 14 | Iter 500/10359 | Loss: 0.145508 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 702s
+  Epoch 14 | Iter 600/10359 | Loss: 0.149414 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 694s
+  Epoch 14 | Iter 700/10359 | Loss: 0.123047 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 687s
+  Epoch 14 | Iter 800/10359 | Loss: 0.106934 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 679s
+  Epoch 14 | Iter 900/10359 | Loss: 0.099121 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 672s
+  Epoch 14 | Iter 1000/10359 | Loss: 0.136719 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 665s
+  Epoch 14 | Iter 1100/10359 | Loss: 0.096191 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 657s
+  Epoch 14 | Iter 1200/10359 | Loss: 0.105469 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 650s
+  Epoch 14 | Iter 1300/10359 | Loss: 0.119629 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 643s
+  Epoch 14 | Iter 1400/10359 | Loss: 0.141602 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 636s
+  Epoch 14 | Iter 1500/10359 | Loss: 0.087891 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 629s
+  Epoch 14 | Iter 1600/10359 | Loss: 0.079590 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 621s
+  Epoch 14 | Iter 1700/10359 | Loss: 0.106445 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 614s
+  Epoch 14 | Iter 1800/10359 | Loss: 0.110840 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 607s
+  Epoch 14 | Iter 1900/10359 | Loss: 0.120117 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 600s
+  Epoch 14 | Iter 2000/10359 | Loss: 0.125977 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 593s
+  Epoch 14 | Iter 2100/10359 | Loss: 0.123047 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 586s
+  Epoch 14 | Iter 2200/10359 | Loss: 0.154297 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 579s
+  Epoch 14 | Iter 2300/10359 | Loss: 0.128906 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 572s
+  Epoch 14 | Iter 2400/10359 | Loss: 0.081543 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 565s
+  Epoch 14 | Iter 2500/10359 | Loss: 0.124023 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 558s
+  Epoch 14 | Iter 2600/10359 | Loss: 0.127930 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 551s
+  Epoch 14 | Iter 2700/10359 | Loss: 0.106445 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 544s
+  Epoch 14 | Iter 2800/10359 | Loss: 0.116211 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 536s
+  Epoch 14 | Iter 2900/10359 | Loss: 0.122559 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 529s
+  Epoch 14 | Iter 3000/10359 | Loss: 0.121582 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 522s
+  Epoch 14 | Iter 3100/10359 | Loss: 0.103516 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 515s
+  Epoch 14 | Iter 3200/10359 | Loss: 0.124023 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 508s
+  Epoch 14 | Iter 3300/10359 | Loss: 0.119629 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 501s
+  Epoch 14 | Iter 3400/10359 | Loss: 0.104980 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 494s
+  Epoch 14 | Iter 3500/10359 | Loss: 0.127930 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 487s
+  Epoch 14 | Iter 3600/10359 | Loss: 0.102051 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 480s
+  Epoch 14 | Iter 3700/10359 | Loss: 0.109863 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 472s
+  Epoch 14 | Iter 3800/10359 | Loss: 0.127930 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 465s
+  Epoch 14 | Iter 3900/10359 | Loss: 0.104004 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 458s
+  Epoch 14 | Iter 4000/10359 | Loss: 0.121094 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 451s
+  Epoch 14 | Iter 4100/10359 | Loss: 0.109863 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 444s
+  Epoch 14 | Iter 4200/10359 | Loss: 0.115723 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 437s
+  Epoch 14 | Iter 4300/10359 | Loss: 0.108887 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 430s
+  Epoch 14 | Iter 4400/10359 | Loss: 0.110352 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 423s
+  Epoch 14 | Iter 4500/10359 | Loss: 0.120117 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 416s
+  Epoch 14 | Iter 4600/10359 | Loss: 0.101562 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 409s
+  Epoch 14 | Iter 4700/10359 | Loss: 0.099609 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 402s
+  Epoch 14 | Iter 4800/10359 | Loss: 0.103516 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 395s
+  Epoch 14 | Iter 4900/10359 | Loss: 0.146484 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 387s
+  Epoch 14 | Iter 5000/10359 | Loss: 0.118164 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 380s
+  Epoch 14 | Iter 5100/10359 | Loss: 0.127930 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 373s
+  Epoch 14 | Iter 5200/10359 | Loss: 0.102051 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 366s
+  Epoch 14 | Iter 5300/10359 | Loss: 0.104004 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 359s
+  Epoch 14 | Iter 5400/10359 | Loss: 0.112793 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 352s
+  Epoch 14 | Iter 5500/10359 | Loss: 0.136719 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 345s
+  Epoch 14 | Iter 5600/10359 | Loss: 0.105957 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 338s
+  Epoch 14 | Iter 5700/10359 | Loss: 0.120605 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 331s
+  Epoch 14 | Iter 5800/10359 | Loss: 0.102051 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 323s
+  Epoch 14 | Iter 5900/10359 | Loss: 0.110840 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 316s
+  Epoch 14 | Iter 6000/10359 | Loss: 0.119629 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 309s
+  Epoch 14 | Iter 6100/10359 | Loss: 0.135742 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 302s
+  Epoch 14 | Iter 6200/10359 | Loss: 0.100586 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 295s
+  Epoch 14 | Iter 6300/10359 | Loss: 0.103027 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 288s
+  Epoch 14 | Iter 6400/10359 | Loss: 0.095703 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 281s
+  Epoch 14 | Iter 6500/10359 | Loss: 0.111328 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 274s
+  Epoch 14 | Iter 6600/10359 | Loss: 0.124023 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 267s
+  Epoch 14 | Iter 6700/10359 | Loss: 0.086426 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 260s
+  Epoch 14 | Iter 6800/10359 | Loss: 0.125977 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 253s
+  Epoch 14 | Iter 6900/10359 | Loss: 0.112793 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 245s
+  Epoch 14 | Iter 7000/10359 | Loss: 0.095703 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 238s
+  Epoch 14 | Iter 7100/10359 | Loss: 0.123047 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 231s
+  Epoch 14 | Iter 7200/10359 | Loss: 0.123535 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 224s
+  Epoch 14 | Iter 7300/10359 | Loss: 0.107910 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 217s
+  Epoch 14 | Iter 7400/10359 | Loss: 0.108398 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 210s
+  Epoch 14 | Iter 7500/10359 | Loss: 0.123047 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 203s
+  Epoch 14 | Iter 7600/10359 | Loss: 0.105469 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 196s
+  Epoch 14 | Iter 7700/10359 | Loss: 0.103027 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 189s
+  Epoch 14 | Iter 7800/10359 | Loss: 0.090820 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 182s
+  Epoch 14 | Iter 7900/10359 | Loss: 0.131836 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 174s
+  Epoch 14 | Iter 8000/10359 | Loss: 0.126953 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 167s
+  Epoch 14 | Iter 8100/10359 | Loss: 0.133789 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 160s
+  Epoch 14 | Iter 8200/10359 | Loss: 0.114258 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 153s
+  Epoch 14 | Iter 8300/10359 | Loss: 0.108887 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 146s
+  Epoch 14 | Iter 8400/10359 | Loss: 0.117676 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 139s
+  Epoch 14 | Iter 8500/10359 | Loss: 0.101074 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 132s
+  Epoch 14 | Iter 8600/10359 | Loss: 0.117188 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 125s
+  Epoch 14 | Iter 8700/10359 | Loss: 0.128906 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 118s
+  Epoch 14 | Iter 8800/10359 | Loss: 0.112305 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 111s
+  Epoch 14 | Iter 8900/10359 | Loss: 0.143555 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 103s
+  Epoch 14 | Iter 9000/10359 | Loss: 0.092285 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 96s
+  Epoch 14 | Iter 9100/10359 | Loss: 0.104980 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 89s
+  Epoch 14 | Iter 9200/10359 | Loss: 0.087891 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 82s
+  Epoch 14 | Iter 9300/10359 | Loss: 0.112305 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 75s
+  Epoch 14 | Iter 9400/10359 | Loss: 0.114746 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 68s
+  Epoch 14 | Iter 9500/10359 | Loss: 0.115723 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 61s
+  Epoch 14 | Iter 9600/10359 | Loss: 0.116211 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 54s
+  Epoch 14 | Iter 9700/10359 | Loss: 0.084473 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 47s
+  Epoch 14 | Iter 9800/10359 | Loss: 0.128906 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 40s
+  Epoch 14 | Iter 9900/10359 | Loss: 0.098633 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 33s
+  Epoch 14 | Iter 10000/10359 | Loss: 0.129883 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 25s
+  Epoch 14 | Iter 10100/10359 | Loss: 0.111328 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 18s
+  Epoch 14 | Iter 10200/10359 | Loss: 0.110352 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 11s
+  Epoch 14 | Iter 10300/10359 | Loss: 0.101074 | LR: 8.00e-06 | Speed: 0.07s/iter | ETA: 4s
+
+  Epoch 14 Complete | Time: 735s
+    Train Loss (1st elem): 0.1166214
+    Train Loss (full vec): 0.1166214
+    Vali Loss:  0.4045890
+    Test Loss:  0.5295879
+    Timing: Data:0% Fwd:35% Bwd:59% Opt:5%
+
+EarlyStopping counter: 5 out of 5
+Early stopping triggered
+Loading checkpoint: ./checkpoints/informer_custom_hybrid_optimized_0/checkpoint.pth
+
+>>> Testing vali-best: informer_custom_hybrid_optimized_0
+test dataset: 22910 samples
+Test shape: (5726, 1344, 1), (5726, 1344, 1)
+
+Test Results (Faithful Vector - 1st element):
+  MSE:  0.4660309
+  MAE:  0.5047873
+  RMSE: 0.6826646
+
+  Channel index file: ./results/informer_custom_hybrid_optimized_0/channel_indices.npy  shape=(5726, 1344)
+  Metadata file:      ./results/informer_custom_hybrid_optimized_0/metadata.json
+
+>>> Testing test-best: informer_custom_hybrid_optimized_0_testbest
+test dataset: 22910 samples
+Loading checkpoint: ./checkpoints/informer_custom_hybrid_optimized_0_testbest/checkpoint.pth
+Test shape: (5726, 1344, 1), (5726, 1344, 1)
+
+Test Results (Faithful Vector - 1st element):
+  MSE:  0.4649171
+  MAE:  0.5045145
+  RMSE: 0.6818483
+
+  Channel index file: ./results/informer_custom_hybrid_optimized_0_testbest/channel_indices.npy  shape=(5726, 1344)
+  Metadata file:      ./results/informer_custom_hybrid_optimized_0_testbest/metadata.json
+
+============================================================
+COMPLETED
+============================================================
+
+
+==========================================================================
+JOB SUMMARY
+==========================================================================
+End time: Sat May 16 22:20:12 IST 2026
+Exit code: 0
+
+TRAINING COMPLETED SUCCESSFULLY
+
+Configuration used:
+  - Nodes: 2
+  - GPUs: 4
+  - Strategy: HYBRID_SHARD
+  - Model: Informer + ROPE + RevIN
+
+Results: ./results/
+Checkpoints: ./checkpoints/
+==========================================================================
